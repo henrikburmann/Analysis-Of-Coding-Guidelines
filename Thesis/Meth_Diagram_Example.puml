@@ -1,0 +1,26 @@
+@startuml
+title High-level Analysis Workflow
+
+start
+
+:Import coding guidelines;
+
+fork
+  :Manual tag extraction;
+fork again
+  :Automatic keyword extraction;
+end fork
+
+:Combine feature descriptors\n(tags + keywords);
+
+:Cluster feature descriptors;
+
+fork
+  :Correlation analysis on\nindividual feature descriptors;
+fork again
+  :Correlation analysis on\nclusters of feature descriptors;
+end fork
+
+stop
+
+@enduml
