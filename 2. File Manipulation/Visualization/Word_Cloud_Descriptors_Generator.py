@@ -1,0 +1,117 @@
+import pandas as pd
+import os
+from wordcloud import WordCloud
+import matplotlib.pyplot as plt
+
+
+# ----------------------------
+# CONFIGURATION
+# ----------------------------
+
+TAGS_ALL_GUIDELINES_FILE = "../Output/Tags/Extracted_Tags_All_Guidelines.csv"
+TAGS_ONLY_RULES_FILE     = "../Output/Tags/Extracted_Tags_Only_Rules.csv"
+
+KEYWORDS_ALL_GUIDELINES_FILE = "../Output/Keywords/Extracted_Keywords_All_Guidelines.csv"
+KEYWORDS_ONLY_RULES_FILE     = "../Output/Keywords/Extracted_Keywords_Only_Rules.csv"
+
+# NEW DIRECTORIES
+TAGS_OUTPUT_DIR = "../Output/Visualization/WordClouds/Tags"
+KEYWORDS_OUTPUT_DIR = "../Output/Visualization//WordClouds/Keywords"
+
+os.makedirs(TAGS_OUTPUT_DIR, exist_ok=True)
+os.makedirs(KEYWORDS_OUTPUT_DIR, exist_ok=True)
+
+
+def _output_path_for(input_path: str, out_dir: str) -> str:
+    """Build output PNG path from input file: same name + '_WordCloud.png'."""
+    base = os.path.basename(input_path)
+    name, _ = os.path.splitext(base)
+    return os.path.join(out_dir, f"{name}_WordCloud.png")
+
+
+def _create_binary_wordcloud(input_file: str, out_dir: str,
+                             title: str, colormap: str, label: str):
+    """
+    Generic wordcloud creator for binary matrices:
+    - First column = rule code
+    - Remaining columns = one word per column (0/1 or counts)
+    """
+    print(f"\n🔹 Generating {label} word cloud for: {input_file}")
+    df = pd.read_csv(input_file, sep=None, engine="python")
+
+    if df.shape[1] < 2:
+        raise ValueError(f"{label.capitalize()} file '{input_file}' must have at least 2 columns.")
+
+    word_cols = df.columns[1:]
+    df[word_cols] = df[word_cols].apply(pd.to_numeric, errors="coerce").fillna(0).astype(int)
+
+    word_counts = df[word_cols].sum().sort_values(ascending=False)
+    freq_dict = word_counts.to_dict()
+
+    if not freq_dict:
+        print(f"⚠️ No {label}s found with nonzero counts; skipping word cloud.")
+        return
+
+    wc = WordCloud(
+        width=1600,
+        height=1000,
+        background_color="white",
+        colormap=colormap,
+        prefer_horizontal=0.9,
+        max_words=200,
+        collocations=False,
+    ).generate_from_frequencies(freq_dict)
+
+    plt.figure(figsize=(14, 8))
+    plt.imshow(wc, interpolation="bilinear")
+    plt.axis("off")
+    plt.title(title, fontsize=18)
+    plt.tight_layout()
+
+    out_path = _output_path_for(input_file, out_dir)
+    plt.savefig(out_path, dpi=300)
+    plt.close()
+
+    print(f"✅ Saved {label} word cloud to '{out_path}'")
+
+
+# ----------------------------
+# TAG WORD CLOUD
+# ----------------------------
+def create_tag_wordcloud(tag_file: str):
+    _create_binary_wordcloud(
+        input_file=tag_file,
+        out_dir=TAGS_OUTPUT_DIR,
+        title="Tag Frequency Word Cloud",
+        colormap="viridis",
+        label="tag",
+    )
+
+
+# ----------------------------
+# KEYWORD WORD CLOUD
+# ----------------------------
+def create_keyword_wordcloud(keyword_file: str):
+    # Keywords now use the same binary-matrix structure as tags
+    _create_binary_wordcloud(
+        input_file=keyword_file,
+        out_dir=KEYWORDS_OUTPUT_DIR,
+        title="Keyword Frequency Word Cloud",
+        colormap="plasma",
+        label="keyword",
+    )
+
+
+# ----------------------------
+# RUN ALL FOUR
+# ----------------------------
+if __name__ == "__main__":
+    # Tags → Visualization/Tags
+    create_tag_wordcloud(TAGS_ALL_GUIDELINES_FILE)
+    create_tag_wordcloud(TAGS_ONLY_RULES_FILE)
+
+    # Keywords → Visualization/Keywords
+    create_keyword_wordcloud(KEYWORDS_ALL_GUIDELINES_FILE)
+    create_keyword_wordcloud(KEYWORDS_ONLY_RULES_FILE)
+
+    print("\n🎨 Word cloud generation complete!")

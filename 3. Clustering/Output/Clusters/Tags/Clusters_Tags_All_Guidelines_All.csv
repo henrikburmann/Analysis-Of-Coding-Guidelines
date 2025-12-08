@@ -1,0 +1,158 @@
+Tag,Cluster
+Enums,0
+Ordinals,0
+Shared artifacts,1
+Primitive variables,1
+Synchronization ,1
+Atomicity,1
+Threads,1
+Locking,1
+Visibility,1
+Volatile,1
+Ambiguouity,2
+Parameters,2
+Overloading,2
+Runtime,2
+Identifiers,2
+Variable Arity Methods,2
+Compile time,2
+Assertions,2
+Naming,2
+Subscopes,2
+Interface,3
+Overwriting,3
+Pointer,3
+Inheritance,4
+Hiding,4
+Dependencies,4
+Overridability,4
+Class members,4
+Initialization,4
+Cyclic,4
+Accessibility,4
+Defensive copying,4
+Methods,4
+Classes,4
+Relationships,4
+Subclasses / nested class,4
+Mutability,4
+Declaration,4
+Dependency on other methods,4
+Cloning / copying,4
+Constants,4
+Finality,4
+Wrappers,5
+Invokation / method calling,5
+Startup / Loading of code,5
+Program elements,5
+Security manager,5
+APIs,5
+Native methods,5
+Servlet,6
+Random numbers,6
+Sensitive information,6
+Signing / signature,6
+Privilige,6
+Sensitive operations / code ++,6
+Encryption,6
+Data transmission,6
+Sealing,6
+Client,6
+Serialization,6
+Algorithms,6
+Permissions,6
+Singelton,6
+Information leak,6
+Seeding,6
+Deprecated / obsolete,7
+Traffic,7
+Annotation,7
+Scope,7
+Thread pools,7
+Concurrency,7
+Documentation,7
+Logicallity,8
+Completeness,8
+Order of operation,9
+Modifiers,9
+Read/write,9
+Strings,9
+Streams,9
+Environment variables,9
+Data loading,9
+Code deployment,9
+Termination,9
+Blocking,9
+Compiler,9
+Bytes,9
+JVM,9
+Buffers,9
+Encapsulation,9
+Special Characters,9
+Output,9
+Characters,9
+Charset,9
+Across platforms,9
+Encoding,9
+Operations,10
+Operators,10
+Shift operations,10
+References,10
+Objects,10
+Nullpointer,10
+Comparrision,10
+Equality,10
+Contract / rule dependent implementation,10
+Numbers,10
+Boxed primitives,10
+Assignments,10
+Integers,10
+Computation,10
+Types,10
+Normalization,10
+Precision,10
+Conversion / construction,10
+Conditional expressions,10
+Bitwise operators,10
+Logical operators,10
+Arithmetic operations,10
+Expressions,10
+Floating points,10
+Overflow,10
+Dead/Superfluous code,11
+Files,11
+Injection,11
+Input,11
+Sanitization ,11
+Untrusted input,11
+Validation,11
+Untrusted code,11
+File paths / names,11
+Arguments,11
+Readability / maintainability,11
+Authorization,11
+Try-catch,12
+Defensive programming,12
+Extensibility,12
+Returned value,12
+Invariants,12
+Communication,12
+Logging,12
+Exceptional conditions / values,12
+Checking,12
+Checked exceptions,12
+Unchecked exceptions,12
+Recovery,12
+Object state,12
+Assumptions,12
+Error handling,12
+Exceptions,12
+Memory leaks,13
+Memory,13
+Garbage collection,13
+Data structures,13
+Containters,13
+Modifiability,13
+Looping / iteration,13
+Collection / array,13
+Looping statements,13

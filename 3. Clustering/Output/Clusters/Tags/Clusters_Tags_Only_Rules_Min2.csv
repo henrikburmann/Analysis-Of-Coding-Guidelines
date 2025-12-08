@@ -1,0 +1,103 @@
+Tag,Cluster
+Dependencies,0
+Cloning / copying,0
+Defensive copying,0
+Expressions,0
+Declaration,0
+Subclasses / nested class,0
+Classes,0
+Methods,0
+Class members,0
+Accessibility,0
+Contract / rule dependent implementation,0
+Equality,0
+Comparrision,0
+Untrusted code,0
+Inheritance,0
+Overridability,0
+Operators,0
+Finality,0
+References,0
+Mutability,0
+Looping statements,1
+Collection / array,1
+Looping / iteration,1
+Data structures,1
+Conversion / construction,1
+Types,1
+Memory leaks,1
+Files,1
+Memory,1
+Garbage collection,1
+Modifiability,1
+Floating points,1
+Integers,1
+Precision,1
+Read/write,2
+Charset,2
+Characters,2
+Buffers,2
+Deprecated / obsolete,2
+Strings,2
+Code deployment,2
+Across platforms,2
+Streams,2
+JVM,2
+Normalization,2
+Bytes,2
+Encoding,2
+Output,2
+Blocking,2
+Termination,2
+Dependency on other methods,2
+Invokation / method calling,3
+Startup / Loading of code,3
+Security manager,3
+Wrappers,3
+Native methods,3
+Program elements,3
+Exceptions,4
+Checked exceptions,4
+Unchecked exceptions,4
+Invariants,4
+Checking,4
+Exceptional conditions / values,4
+Defensive programming,4
+Arithmetic operations,4
+Operations,4
+Error handling,4
+Communication,4
+Returned value,4
+Try-catch,4
+Locking,5
+Threads,5
+Thread pools,5
+Objects,5
+Atomicity,5
+Interface,5
+Shared artifacts,5
+Concurrency,5
+Initialization,5
+Visibility,5
+Synchronization ,5
+Sanitization ,6
+Input,6
+Arguments,6
+File paths / names,6
+Logging,6
+Assertions,6
+Untrusted input,6
+Validation,6
+Injection,6
+Servlet,7
+Encryption,7
+Sensitive information,7
+Sensitive operations / code ++,7
+Signing / signature,7
+Sealing,7
+Singelton,7
+Client,7
+Privilige,7
+Permissions,7
+Serialization,7
+Information leak,7
