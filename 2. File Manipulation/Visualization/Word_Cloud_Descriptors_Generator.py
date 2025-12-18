@@ -8,18 +8,17 @@ import matplotlib.pyplot as plt
 # CONFIGURATION
 # ----------------------------
 
-TAGS_ALL_GUIDELINES_FILE = "../Output/Tags/Extracted_Tags_All_Guidelines.csv"
-TAGS_ONLY_RULES_FILE     = "../Output/Tags/Extracted_Tags_Only_Rules.csv"
+P1_ALL_GUIDELINES_FILE = "../Output/Phase 1/Extracted_Tags_All_Guidelines.csv"
+P1_ONLY_RULES_FILE     = "../Output/Phase 1/Extracted_Tags_Only_Rules.csv"
 
-KEYWORDS_ALL_GUIDELINES_FILE = "../Output/Keywords/Extracted_Keywords_All_Guidelines.csv"
-KEYWORDS_ONLY_RULES_FILE     = "../Output/Keywords/Extracted_Keywords_Only_Rules.csv"
-
+P2_ALL_GUIDELINES_FILE = "../Output/Phase 2/Extracted_Tags_All_Guidelines.csv"
+P2_ONLY_RULES_FILE     = "../Output/Phase 2/Extracted_Tags_Only_Rules.csv"
 # NEW DIRECTORIES
-TAGS_OUTPUT_DIR = "../Output/Visualization/WordClouds/Tags"
-KEYWORDS_OUTPUT_DIR = "../Output/Visualization//WordClouds/Keywords"
+P1_OUTPUT_DIR = "../Output/Visualization/WordClouds/Phase 1"
+P2_OUTPUT_DIR = "../Output/Visualization/WordClouds/Phase 2"
 
-os.makedirs(TAGS_OUTPUT_DIR, exist_ok=True)
-os.makedirs(KEYWORDS_OUTPUT_DIR, exist_ok=True)
+os.makedirs(P1_OUTPUT_DIR, exist_ok=True)
+os.makedirs(P2_OUTPUT_DIR, exist_ok=True)
 
 
 def _output_path_for(input_path: str, out_dir: str) -> str:
@@ -76,29 +75,28 @@ def _create_binary_wordcloud(input_file: str, out_dir: str,
 
 
 # ----------------------------
-# TAG WORD CLOUD
+# P1 TAG WORD CLOUD
 # ----------------------------
-def create_tag_wordcloud(tag_file: str):
+def P1_create_tag_wordcloud(tag_file: str, isOnlyRules: bool):
     _create_binary_wordcloud(
         input_file=tag_file,
-        out_dir=TAGS_OUTPUT_DIR,
-        title="Tag Frequency Word Cloud",
+        out_dir=P1_OUTPUT_DIR,
+        title="Phase 1 - Tag Frequency Word Cloud - " + ("Only Rules" if isOnlyRules else "All Guidelines"),
         colormap="viridis",
         label="tag",
     )
 
 
 # ----------------------------
-# KEYWORD WORD CLOUD
+# P2 TAG WORD CLOUD
 # ----------------------------
-def create_keyword_wordcloud(keyword_file: str):
-    # Keywords now use the same binary-matrix structure as tags
+def P2_create_tag_wordcloud(tag_file: str, isOnlyRules: bool):
     _create_binary_wordcloud(
-        input_file=keyword_file,
-        out_dir=KEYWORDS_OUTPUT_DIR,
-        title="Keyword Frequency Word Cloud",
+        input_file=tag_file,
+        out_dir=P2_OUTPUT_DIR,
+        title="Phase 2 - Tag Frequency Word Cloud - " + ("Only Rules" if isOnlyRules else "All Guidelines"),
         colormap="plasma",
-        label="keyword",
+        label="tag",
     )
 
 
@@ -106,12 +104,12 @@ def create_keyword_wordcloud(keyword_file: str):
 # RUN ALL FOUR
 # ----------------------------
 if __name__ == "__main__":
-    # Tags → Visualization/Tags
-    create_tag_wordcloud(TAGS_ALL_GUIDELINES_FILE)
-    create_tag_wordcloud(TAGS_ONLY_RULES_FILE)
+    # P1 Tags → Visualization/Phase 2
+    P1_create_tag_wordcloud(P1_ALL_GUIDELINES_FILE, False)
+    P1_create_tag_wordcloud(P1_ONLY_RULES_FILE, True)
 
-    # Keywords → Visualization/Keywords
-    create_keyword_wordcloud(KEYWORDS_ALL_GUIDELINES_FILE)
-    create_keyword_wordcloud(KEYWORDS_ONLY_RULES_FILE)
+    # P2 Tags → Visualization/Phase 2
+    P2_create_tag_wordcloud(P2_ALL_GUIDELINES_FILE, False)
+    P2_create_tag_wordcloud(P2_ONLY_RULES_FILE, True)
 
     print("\n🎨 Word cloud generation complete!")

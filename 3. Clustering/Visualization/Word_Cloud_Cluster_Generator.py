@@ -8,44 +8,44 @@ import matplotlib.pyplot as plt
 # ----------------------------
 CLUSTER_DIR = "../Output/Clusters"
 DATA_DIR = "../../2. File Manipulation/Output"
-TAG = "Tags"
-KEYWORD = "Keywords"
+P1 = "Phase 1"
+P2 = "Phase 2"
 
 # Base output dir for all cluster wordclouds
 OUTPUT_DIR = "../Output/Visualization/WordClouds"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 # Subdirs for clusters and data
-TAGS_CLUSTER_DIR = os.path.join(CLUSTER_DIR, TAG)
-KEYWORDS_CLUSTER_DIR = os.path.join(CLUSTER_DIR, KEYWORD)
+P1_CLUSTER_DIR = os.path.join(CLUSTER_DIR, P1)
+P2_CLUSTER_DIR = os.path.join(CLUSTER_DIR, P2)
 
-TAGS_DATA_DIR = os.path.join(DATA_DIR, TAG)
-KEYWORDS_DATA_DIR = os.path.join(DATA_DIR, KEYWORD)
+P1_DATA_DIR = os.path.join(DATA_DIR, P1)
+P2_DATA_DIR = os.path.join(DATA_DIR, P2)
 
 # Expected data filenames
-TAG_DATA_FILES = {
-    "All_Guidelines": os.path.join(TAGS_DATA_DIR, "Extracted_Tags_All_Guidelines.csv"),
-    "Only_Rules":     os.path.join(TAGS_DATA_DIR, "Extracted_Tags_Only_Rules.csv"),
+P1_DATA_FILES = {
+    "All_Guidelines": os.path.join(P1_DATA_DIR, "Extracted_Tags_All_Guidelines.csv"),
+    "Only_Rules":     os.path.join(P1_DATA_DIR, "Extracted_Tags_Only_Rules.csv"),
 }
 
-KEYWORD_DATA_FILES = {
-    "All_Guidelines": os.path.join(KEYWORDS_DATA_DIR, "Extracted_Keywords_All_Guidelines.csv"),
-    "Only_Rules":     os.path.join(KEYWORDS_DATA_DIR, "Extracted_Keywords_Only_Rules.csv"),
+P2_DATA_FILES = {
+    "All_Guidelines": os.path.join(P2_DATA_DIR, "Extracted_Tags_All_Guidelines.csv"),
+    "Only_Rules":     os.path.join(P2_DATA_DIR, "Extracted_Tags_Only_Rules.csv"),
 }
 
 # Expected cluster filenames
-TAG_CLUSTER_FILES = {
-    ("All_Guidelines", "All"):  os.path.join(TAGS_CLUSTER_DIR, "Clusters_Tags_All_Guidelines_All.csv"),
-    ("All_Guidelines", "Min2"): os.path.join(TAGS_CLUSTER_DIR, "Clusters_Tags_All_Guidelines_Min2.csv"),
-    ("Only_Rules",     "All"):  os.path.join(TAGS_CLUSTER_DIR, "Clusters_Tags_Only_Rules_All.csv"),
-    ("Only_Rules",     "Min2"): os.path.join(TAGS_CLUSTER_DIR, "Clusters_Tags_Only_Rules_Min2.csv"),
+P1_CLUSTER_FILES = {
+    ("All_Guidelines", "All"):  os.path.join(P1_CLUSTER_DIR, "Clusters_P1_All_Guidelines_All.csv"),
+    ("All_Guidelines", "Min2"): os.path.join(P1_CLUSTER_DIR, "Clusters_P1_All_Guidelines_Min2.csv"),
+    ("Only_Rules",     "All"):  os.path.join(P1_CLUSTER_DIR, "Clusters_P1_Only_Rules_All.csv"),
+    ("Only_Rules",     "Min2"): os.path.join(P1_CLUSTER_DIR, "Clusters_P1_Only_Rules_Min2.csv"),
 }
 
-KEYWORD_CLUSTER_FILES = {
-    ("All_Guidelines", "All"):  os.path.join(KEYWORDS_CLUSTER_DIR, "Clusters_Keywords_All_Guidelines_All.csv"),
-    ("All_Guidelines", "Min2"): os.path.join(KEYWORDS_CLUSTER_DIR, "Clusters_Keywords_All_Guidelines_Min2.csv"),
-    ("Only_Rules",     "All"):  os.path.join(KEYWORDS_CLUSTER_DIR, "Clusters_Keywords_Only_Rules_All.csv"),
-    ("Only_Rules",     "Min2"): os.path.join(KEYWORDS_CLUSTER_DIR, "Clusters_Keywords_Only_Rules_Min2.csv"),
+P2_CLUSTER_FILES = {
+    ("All_Guidelines", "All"):  os.path.join(P2_CLUSTER_DIR, "Clusters_P2_All_Guidelines_All.csv"),
+    ("All_Guidelines", "Min2"): os.path.join(P2_CLUSTER_DIR, "Clusters_P2_All_Guidelines_Min2.csv"),
+    ("Only_Rules",     "All"):  os.path.join(P2_CLUSTER_DIR, "Clusters_P2_Only_Rules_All.csv"),
+    ("Only_Rules",     "Min2"): os.path.join(P2_CLUSTER_DIR, "Clusters_P2_Only_Rules_Min2.csv"),
 }
 
 # Visualization settings
@@ -70,7 +70,6 @@ def compute_binary_frequencies(data_file, word_label: str):
     if df.shape[1] < 2:
         raise ValueError(f"{word_label.capitalize()} data file '{data_file}' must have at least 2 columns.")
 
-    # First column is rule code; the rest are binary indicator columns for tags/keywords
     word_cols = df.columns[1:]
     df[word_cols] = df[word_cols].apply(pd.to_numeric, errors="coerce").fillna(0).astype(int)
     freq_dict = df[word_cols].sum().to_dict()
@@ -137,7 +136,7 @@ def generate_cluster_wordclouds(cluster_file, freq_dict, word_type, scope, freq_
         plt.imshow(wc, interpolation="bilinear")
         plt.axis("off")
         plt.title(
-            f"{word_type.capitalize()} Cluster {cluster_id} — {len(cluster_freq)} words",
+            f"{word_type.capitalize()} — Cluster {cluster_id} — {len(cluster_freq)} words — {scope.replace('_', ' ')}",
             fontsize=16,
         )
         plt.tight_layout()
@@ -184,43 +183,43 @@ if __name__ == "__main__":
     print("=== Cluster Word Cloud Generation (Tags + Keywords) ===")
 
     # Precompute frequencies per scope (reuse for All/Min2)
-    tag_freqs = {}
-    keyword_freqs = {}
+    P1_freqs = {}
+    P2_freqs = {}
 
     # TAGS: All_Guidelines and Only_Rules
     for scope_key in ["All_Guidelines", "Only_Rules"]:
-        data_file = TAG_DATA_FILES.get(scope_key)
+        data_file = P1_DATA_FILES.get(scope_key)
         try:
-            tag_freqs[scope_key] = compute_binary_frequencies(data_file, "tag")
+            P1_freqs[scope_key] = compute_binary_frequencies(data_file, "P1")
         except Exception as e:
             print(f"⚠️ Tag frequency computation failed for {scope_key}: {e}")
-            tag_freqs[scope_key] = None
+            P1_freqs[scope_key] = None
 
     # KEYWORDS: All_Guidelines and Only_Rules
     for scope_key in ["All_Guidelines", "Only_Rules"]:
-        data_file = KEYWORD_DATA_FILES.get(scope_key)
+        data_file = P2_DATA_FILES.get(scope_key)
         try:
             # Keywords now use the same binary format as tags
-            keyword_freqs[scope_key] = compute_binary_frequencies(data_file, "keyword")
+            P2_freqs[scope_key] = compute_binary_frequencies(data_file, "P2")
         except Exception as e:
             print(f"⚠️ Keyword frequency computation failed for {scope_key}: {e}")
-            keyword_freqs[scope_key] = None
+            P2_freqs[scope_key] = None
 
     # --- TAG CLUSTERS (4 variations) ---
     for scope_key in ["All_Guidelines", "Only_Rules"]:
         for freq_label in ["All", "Min2"]:
-            cluster_path = TAG_CLUSTER_FILES.get((scope_key, freq_label))
+            cluster_path = P1_CLUSTER_FILES.get((scope_key, freq_label))
             if not cluster_path or not os.path.exists(cluster_path):
                 print(f"⚠️ Tag cluster file missing for {scope_key}, {freq_label}: {cluster_path}")
                 continue
-            if tag_freqs[scope_key] is None:
+            if P1_freqs[scope_key] is None:
                 print(f"⚠️ No tag frequencies for {scope_key}; skipping {cluster_path}")
                 continue
             try:
                 generate_cluster_wordclouds(
                     cluster_file=cluster_path,
-                    freq_dict=tag_freqs[scope_key],
-                    word_type="tag",
+                    freq_dict=P1_freqs[scope_key],
+                    word_type="Phase 1",
                     scope=scope_key,
                     freq_label=freq_label,
                 )
@@ -230,18 +229,18 @@ if __name__ == "__main__":
     # --- KEYWORD CLUSTERS (4 variations) ---
     for scope_key in ["All_Guidelines", "Only_Rules"]:
         for freq_label in ["All", "Min2"]:
-            cluster_path = KEYWORD_CLUSTER_FILES.get((scope_key, freq_label))
+            cluster_path = P2_CLUSTER_FILES.get((scope_key, freq_label))
             if not cluster_path or not os.path.exists(cluster_path):
                 print(f"⚠️ Keyword cluster file missing for {scope_key}, {freq_label}: {cluster_path}")
                 continue
-            if keyword_freqs[scope_key] is None:
+            if P2_freqs[scope_key] is None:
                 print(f"⚠️ No keyword frequencies for {scope_key}; skipping {cluster_path}")
                 continue
             try:
                 generate_cluster_wordclouds(
                     cluster_file=cluster_path,
-                    freq_dict=keyword_freqs[scope_key],
-                    word_type="keyword",
+                    freq_dict=P2_freqs[scope_key],
+                    word_type="Phase 2",
                     scope=scope_key,
                     freq_label=freq_label,
                 )

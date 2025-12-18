@@ -266,15 +266,15 @@ def process_url_csv(
             out_data.append([rule] + empty_keywords + empty_scores)
 
     # Build column headers
-    kw_cols = [f"Keyword {i}" for i in range(1, max_keywords + 1)]
-    score_cols = [f"Score Keyword {i}" for i in range(1, max_keywords + 1)]
+    kw_cols = [f"Tag {i}" for i in range(1, max_keywords + 1)]
+    score_cols = [f"Score Tag {i}" for i in range(1, max_keywords + 1)]
     col_names = ["Rule code"] + kw_cols + score_cols
 
     # Save
     out_df = pd.DataFrame(out_data, columns=col_names)
     out_df.to_excel(output_xlsx, index=False)
 
-    print(f"\n✅ Saved extracted keywords + scores to '{output_xlsx}'")
+    print(f"\n✅ Saved extracted tags + scores to '{output_xlsx}'")
 
     
 
@@ -284,7 +284,7 @@ def process_url_csv(
 if __name__ == "__main__":
     process_url_csv(
         input_csv="RuleURLs.csv",
-        output_xlsx="Output/Extracted_Keywords.xlsx",
+        output_xlsx="Output/Extracted_Tags_Phase_2.xlsx",
         normalize_func=lemmatize_text,
         max_keywords=4,
     )

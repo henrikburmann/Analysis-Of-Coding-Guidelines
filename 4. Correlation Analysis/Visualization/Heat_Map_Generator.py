@@ -17,19 +17,40 @@ import re
 # CONFIG
 # -----------------------------------
 
+from pathlib import Path
+
+# -----------------------------------
+# PATH ROOTING (robust)
+# -----------------------------------
+
+# Directory containing *this* script (Heat_Map_Generator.py)
+SCRIPT_DIR = Path(__file__).resolve().parent
+
+# Project root: go up from "4. Correlation Analysis/Visualization" to the repo root.
+# Adjust the number of parents if your folder nesting differs.
+PROJECT_ROOT = SCRIPT_DIR.parents[1]  # Visualization -> 4. Correlation Analysis -> (project root)
+
+# Helper to build absolute paths from project root
+def P(*parts) -> str:
+    return str(PROJECT_ROOT.joinpath(*parts))
+
+# -----------------------------------
+# CONFIG (all paths now robust)
+# -----------------------------------
+
 # Correlation result Excel files
-TAGS_CORR_DIR = "../Output/Correlation_Results/Tags"
-KEYWORDS_CORR_DIR = "../Output/Correlation_Results/Keywords"
+P1_CORR_DIR = P("4. Correlation Analysis", "Output", "Correlation_Results", "Phase 1")
+P2_CORR_DIR = P("4. Correlation Analysis", "Output", "Correlation_Results", "Phase 2")
 
 # Cluster CSVs (from clustering step)
-TAGS_CLUSTER_DIR = "../../3. Clustering/Output/Clusters/Tags"
-KEYWORDS_CLUSTER_DIR = "../../3. Clustering/Output/Clusters/Keywords"
+P1_CLUSTER_DIR = P("3. Clustering", "Output", "Clusters", "Phase 1")
+P2_CLUSTER_DIR = P("3. Clustering", "Output", "Clusters", "Phase 2")
 
 # Metavariables file to define Outcome order
-METAVARS_FILE = "../2. File Manipulation/Output/Metavariables/Metavariables.csv"
+METAVARS_FILE = P("2. File Manipulation", "Output", "Metavariables", "Metavariables.csv")
 
 # Where to put heatmaps
-HEATMAP_BASE_DIR = "../Output/Visualization/Heatmaps"
+HEATMAP_BASE_DIR = P("4. Correlation Analysis", "Output", "Visualization", "Heatmaps")
 
 # Max number of entities (tags/keywords) to show per cluster heatmap
 MAX_ENTITIES = 50
@@ -42,6 +63,14 @@ MIN_ABS_CORR_FOR_ENTITY = 0.10
 
 # Global outcome order (filled from METAVARS_FILE)
 OUTCOME_ORDER = None
+
+# -----------------------------------
+# DISPLAY LABEL OVERRIDES
+# -----------------------------------
+
+OUTCOME_LABEL_MAP = {
+    "Program semantics needed": "P. S. needed",
+}
 
 
 # -----------------------------------
@@ -63,6 +92,7 @@ def wrap_labels(labels, width=12):
         if not isinstance(lab, str):
             lab = str(lab)
 
+        lab = OUTCOME_LABEL_MAP.get(lab, lab)   
         # Replace hyphens with hyphen + space to allow wrapping at hyphens
         # but keep the hyphen in the output
         lab_for_wrap = re.sub(r"-", "- ", lab)
@@ -332,14 +362,6 @@ def plot_cluster_heatmap(
 # -----------------------------------
 
 def parse_scope_and_cluster_set(base_name: str):
-    """
-    From a filename like:
-      - Correlation_Results_Tags_Only_Rules_All
-      - Correlation_Results_Keywords_All_Guidelines_Min2
-    return:
-      scope: 'Only_Rules' or 'All_Guidelines'
-      cluster_set: 'All' or 'Min2'
-    """
     parts = base_name.split("_")
     # parts example: ['Correlation', 'Results', 'Tags', 'Only', 'Rules', 'All']
     if len(parts) < 6:
@@ -351,20 +373,16 @@ def parse_scope_and_cluster_set(base_name: str):
 
 
 def load_cluster_assignments(kind: str, scope: str, cluster_set: str) -> pd.DataFrame:
-    """
-    kind: 'Tags' or 'Keywords'
-    Returns DataFrame with columns:
-      - 'Tag' / 'Keyword'
-      - 'Cluster'
-    """
-    if kind == "Tags":
-        cluster_dir = TAGS_CLUSTER_DIR
-        fname = f"Clusters_Tags_{scope}_{cluster_set}.csv"
+    if kind == "P1":
+        cluster_dir = P1_CLUSTER_DIR
+        fname = f"Clusters_P1_{scope}_{cluster_set}.csv"
+        print("P1: " + fname)
         entity_col = "Tag"
     else:
-        cluster_dir = KEYWORDS_CLUSTER_DIR
-        fname = f"Clusters_Keywords_{scope}_{cluster_set}.csv"
-        entity_col = "Keyword"
+        cluster_dir = P2_CLUSTER_DIR
+        fname = f"Clusters_P2_{scope}_{cluster_set}.csv"
+        print("P2: " + fname)
+        entity_col = "Tag"
 
     path = os.path.join(cluster_dir, fname)
     if not os.path.isfile(path):
@@ -382,21 +400,6 @@ def load_cluster_assignments(kind: str, scope: str, cluster_set: str) -> pd.Data
 # -----------------------------------
 
 def generate_heatmaps_for_file(excel_path: str, kind: str):
-    """
-    kind: 'Tags' or 'Keywords'
-    Expects sheets in each Excel file:
-      - Tag_Phi / Keyword_Phi              (phi correlations)
-      - Tag_Spearman / Keyword_Spearman    (Spearman correlations)
-      - Cluster_Phi
-      - Cluster_Spearman
-
-    This function:
-      - For clusters:
-          -> one heatmap per correlation file (overview; all clusters)
-      - For tags/keywords:
-          -> one heatmap PER CLUSTER, showing entities in that cluster
-             with at least one |corr| > 0.1 and p < 0.05.
-    """
     print(f"\n=== Processing correlation file: {excel_path} ({kind}) ===")
     base_name = os.path.splitext(os.path.basename(excel_path))[0]
 
@@ -410,20 +413,20 @@ def generate_heatmaps_for_file(excel_path: str, kind: str):
     xls = pd.ExcelFile(excel_path)
 
     # Decide entity labels and sheet names
-    if kind == "Tags":
+    if kind == "P1":
         entity_col_tags = "Tag"
-        phi_sheet = "Tag_Phi"
-        spear_sheet = "Tag_Spearman"
-        entity_title_base = "Correlation - Metavariables and Tags"
-        cluster_title_base = "Correlation - Metavariables and Tags - Clusters"
+        phi_sheet = "Phase_1_Phi"
+        spear_sheet = "Phase_1_Spearman"
+        entity_title_base = "Correlation - Metavariables and Feature Descriptors - Phase 1"
+        cluster_title_base = "Correlation - Metavariables and Clusters - Phase 1"
     else:
-        entity_col_tags = "Keyword"
-        phi_sheet = "Keyword_Phi"
-        spear_sheet = "Keyword_Spearman"
-        entity_title_base = "Correlation - Metavariables and Keywords"
-        cluster_title_base = "Correlation - Metavariables and Keywords - Clusters"
+        entity_col_tags = "Tag"
+        phi_sheet = "Phase_2_Phi"
+        spear_sheet = "Phase_2_Spearman"
+        entity_title_base = "Correlation - Metavariables and Feature Descriptors - Phase 2"
+        cluster_title_base = "Correlation - Metavariables and Clusters - Phase 2"
 
-    # ----------------- ENTITY-LEVEL (Tags/Keywords), PER CLUSTER -----------------
+    # ----------------- ENTITY-LEVEL (Descriptors), PER CLUSTER -----------------
 
     df_entity_all = []
 
@@ -459,7 +462,6 @@ def generate_heatmaps_for_file(excel_path: str, kind: str):
             cluster_groups = df_clusters.groupby("Cluster")[cluster_entity_col].apply(list).to_dict()
 
             for cluster_id, entities in cluster_groups.items():
-                # Filter correlation rows to only tags/keywords from this cluster
                 df_cluster_entities = df_entity_merged[
                     df_entity_merged[entity_col_tags].isin(entities)
                 ].copy()
@@ -533,11 +535,11 @@ def generate_heatmaps_for_file(excel_path: str, kind: str):
 # -----------------------------------
 
 if __name__ == "__main__":
-    print("=== Generating per-cluster correlation heatmaps for Tags & Keywords ===")
+    print("=== Generating per-cluster correlation heatmaps ===")
 
     ensure_dir(HEATMAP_BASE_DIR)
-    ensure_dir(TAGS_CORR_DIR)
-    ensure_dir(KEYWORDS_CORR_DIR)
+    ensure_dir(P1_CORR_DIR)
+    ensure_dir(P2_CORR_DIR)
 
     # Load Outcome order once
     OUTCOME_ORDER = load_outcome_order()
@@ -546,15 +548,14 @@ if __name__ == "__main__":
     else:
         print("⚠️ Using default Outcome ordering from correlation files.")
 
-    tag_files = glob.glob(os.path.join(TAGS_CORR_DIR, "Correlation_Results_Tags_*.xlsx"))
-    kw_files = glob.glob(os.path.join(KEYWORDS_CORR_DIR, "Correlation_Results_Keywords_*.xlsx"))
+    P1_files = glob.glob(os.path.join(P1_CORR_DIR, "Correlation_Results_P1_*.xlsx"))
+    P2_files = glob.glob(os.path.join(P2_CORR_DIR, "Correlation_Results_P2_*.xlsx"))
 
-    print(f"Found {len(tag_files)} tag correlation files.")
-    for f in tag_files:
-        generate_heatmaps_for_file(f, kind="Tags")
+    print(f"Found {len(P1_files)} P1 correlation files.")
+    for f in P1_files:
+        generate_heatmaps_for_file(f, kind="P1")
 
-    print(f"\nFound {len(kw_files)} keyword correlation files.")
-    for f in kw_files:
-        generate_heatmaps_for_file(f, kind="Keywords")
-
+    print(f"\nFound {len(P2_files)} P2 correlation files.")
+    for f in P2_files:
+        generate_heatmaps_for_file(f, kind="P2")
     print("\n✅ All per-cluster heatmaps generated.")

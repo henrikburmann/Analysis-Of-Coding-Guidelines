@@ -1,0 +1,156 @@
+Tag,Count
+Method Dependencies,45
+Methods,39
+Threads,35
+Objects,32
+Classes,32
+Input,24
+Types,21
+Class members,19
+Untrusted code,18
+Validation,18
+Declaration,17
+Serialization,16
+Characters,15
+Exceptions,15
+References,15
+Accessibility,14
+Operations,14
+Sanitization ,13
+Expressions,13
+Comparrision,13
+Memory,13
+Readable code,12
+Synchronization ,12
+Mutability,12
+Files,12
+Untrusted input,12
+Data structures,12
+Error handling,11
+Conversion & construction,11
+Strings,11
+Privilige,11
+Injection,10
+Collection & array,10
+Floating points,10
+Checking,10
+Sensitive information,10
+Overridability,10
+Locking,10
+Initialization,9
+Streams,9
+Encoding,9
+Charset,9
+Garbage collection,9
+Checked exceptions,8
+Cloning & copying,8
+Modifiability,8
+JVM,8
+Subclasses & nested class,8
+Method Invokation,8
+Conditional expressions,8
+Exceptional conditions,7
+Finality,7
+Try-catch,7
+Returned value,7
+Encryption,7
+Arguments,7
+Invariants,7
+Shared artifacts,7
+Iteration,7
+Equality,7
+Sensitive Code Elements,7
+Permissions,7
+Information leak,7
+Precision,6
+Defensive copying,6
+Looping statements,6
+Operators,6
+Read/write,6
+Bytes,6
+Memory leaks,6
+Communication,6
+Security manager,6
+Naming,5
+Integers,5
+Client,5
+Termination,5
+Signing,5
+Output,5
+Thread pools,5
+Encapsulation,4
+Wrappers,4
+Arithmetic operations,4
+Buffers,4
+Overloading,4
+Special Characters,4
+Runtime,4
+Atomicity,4
+Contract-Dependent Implementation,4
+Interface,4
+Across platforms,4
+Parameters,4
+File paths & names,4
+Ambiguouity,4
+Unchecked exceptions,3
+Inheritance,3
+Blocking,3
+Servlet,3
+Cyclic,3
+Normalization,3
+Algorithms,3
+Constants,3
+Dependencies,3
+Concurrency,3
+Visibility,3
+Logging,3
+Annotation,3
+Identifiers,3
+Assertions,3
+Volatile,2
+Deprecated,2
+Data loading,2
+Startup / Loading of code,2
+Modifiers,2
+Scope,2
+Variable Arity Methods,2
+Singelton,2
+Sealing,2
+Documentation,2
+Seeding,2
+Code deployment,2
+Numbers,2
+Random numbers,2
+Order of operation,2
+Compile time,2
+Native methods,2
+Logical operators,2
+Bitwise operators,2
+Recovery,1
+Overflow,1
+Traffic,1
+Object state,1
+Compiler,1
+Assignments,1
+Dead code,1
+APIs,1
+Pointer,1
+Extensibility,1
+Overwriting,1
+Hiding,1
+Relationships,1
+Enums,1
+Boxed primitives,1
+Primitive variables,1
+Ordinals,1
+Subscopes,1
+Containters,1
+Nullpointer,1
+Logicallity,1
+Shift operations,1
+Authorization,1
+Assumptions,1
+Computation,1
+Completeness,1
+Data transmission,1
+Environment variables,1

@@ -1,0 +1,3 @@
+Label,SummaryType,Num_guidelines_rules,Num_tags_keywords,Tags_with_>=1_occurrence,Tags_with_exactly_1_occurrence,Guidelines_with_only_unique_tags,Rule_codes_only_unique_tags,Mean_tags_per_guideline,Mean_occurrences_per_tag,Num_feature_descriptors,Mean_descriptors_per_guideline,Mean_occurrences_per_descriptor
+Phase_2_Only_Rules,Tags,165,297,297,198,0,,3.9757575757575756,2.208754208754209,,,
+Phase_2_Only_Rules,FeatureDescriptors,165,297,,,,,,,99,2.775757575757576,4.626262626262626

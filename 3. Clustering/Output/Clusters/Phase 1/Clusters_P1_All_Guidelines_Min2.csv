@@ -1,0 +1,128 @@
+Tag,Cluster
+Class members,0
+Subclasses & nested class,0
+Accessibility,0
+Encapsulation,0
+Cyclic,0
+Initialization,0
+Declaration,0
+Dependencies,0
+Inheritance,0
+Overridability,0
+Constants,0
+Modifiers,0
+Mutability,0
+Classes,0
+Modifiability,0
+References,0
+Finality,0
+Objects,0
+Defensive copying,0
+Cloning & copying,0
+Comparrision,0
+Interface,0
+Methods,0
+Equality,0
+Contract-Dependent Implementation,0
+Naming,1
+Identifiers,1
+Compile time,1
+Runtime,1
+Checking,1
+Overloading,1
+Variable Arity Methods,1
+Parameters,1
+Assertions,1
+Ambiguouity,1
+Deprecated,2
+Synchronization ,2
+Concurrency,2
+Atomicity,2
+Scope,2
+Volatile,2
+Annotation,2
+Documentation,2
+Thread pools,2
+Visibility,2
+Shared artifacts,2
+Locking,2
+Threads,2
+Random numbers,3
+Algorithms,3
+Encryption,3
+Seeding,3
+Code deployment,4
+Charset,4
+Characters,4
+Buffers,4
+Special Characters,4
+Streams,4
+Blocking,4
+Bytes,4
+Across platforms,4
+Output,4
+Strings,4
+Encoding,4
+Data loading,4
+Read/write,4
+Method Dependencies,4
+Wrappers,5
+Native methods,5
+Startup / Loading of code,5
+Security manager,5
+Method Invokation,5
+Memory,6
+Looping statements,6
+Memory leaks,6
+Garbage collection,6
+Serialization,6
+Files,6
+JVM,6
+Termination,6
+Iteration,6
+Collection & array,6
+Data structures,6
+File paths & names,6
+Communication,7
+Error handling,7
+Checked exceptions,7
+Invariants,7
+Unchecked exceptions,7
+Exceptions,7
+Exceptional conditions,7
+Try-catch,7
+Returned value,7
+Conditional expressions,8
+Types,8
+Integers,8
+Conversion & construction,8
+Numbers,8
+Order of operation,8
+Operators,8
+Operations,8
+Expressions,8
+Arithmetic operations,8
+Logical operators,8
+Bitwise operators,8
+Precision,8
+Floating points,8
+Normalization,8
+Servlet,9
+Input,9
+Arguments,9
+Signing,9
+Sealing,9
+Injection,9
+Untrusted input,9
+Sanitization ,9
+Sensitive Code Elements,9
+Information leak,9
+Sensitive information,9
+Privilige,9
+Client,9
+Singelton,9
+Readable code,9
+Logging,9
+Validation,9
+Permissions,9
+Untrusted code,9

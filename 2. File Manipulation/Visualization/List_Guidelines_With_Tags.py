@@ -7,8 +7,8 @@ import os
 
 # Point this to the tag data file you want to use:
 # (e.g. Only_Rules or All_Guidelines)
-INPUT_FILE = "../Output/Tags/Extracted_Tags_All_Guidelines.csv"
-OUTPUT_DIR = "../Output/Visualization"
+INPUT_FILE = "../Output/Phase 1/Extracted_Tags_All_Guidelines.csv"
+OUTPUT_DIR = "../Output/Visualization/List_Guidelines_With_Tags/Phase_1"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, "Rule_Tags_List.csv")

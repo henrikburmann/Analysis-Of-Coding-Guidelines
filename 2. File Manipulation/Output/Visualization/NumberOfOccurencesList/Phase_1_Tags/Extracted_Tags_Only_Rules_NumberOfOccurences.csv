@@ -1,0 +1,135 @@
+Tag,Count
+Method Dependencies,34
+Threads,32
+Classes,29
+Methods,27
+Objects,23
+Class members,18
+Input,18
+Validation,14
+Types,14
+Accessibility,13
+Serialization,13
+Untrusted code,12
+Synchronization ,11
+Untrusted input,11
+References,10
+Locking,10
+Comparrision,10
+Exceptions,10
+Sanitization ,10
+Operations,9
+Strings,9
+Data structures,9
+Characters,9
+Mutability,9
+Overridability,9
+Declaration,9
+Conversion & construction,9
+Method Invokation,8
+Subclasses & nested class,8
+Files,8
+Streams,8
+Checking,8
+Memory,8
+JVM,8
+Initialization,8
+Try-catch,7
+Sensitive information,7
+Privilige,7
+Injection,7
+Shared artifacts,7
+Floating points,7
+Collection & array,7
+Read/write,6
+Information leak,6
+Expressions,6
+Cloning & copying,6
+Invariants,6
+Arguments,6
+Iteration,5
+Defensive copying,5
+Equality,5
+Thread pools,5
+Signing,5
+Termination,5
+Sensitive Code Elements,5
+Bytes,5
+Error handling,5
+Finality,5
+Precision,5
+Modifiability,5
+Charset,5
+Encoding,5
+Checked exceptions,5
+Exceptional conditions,5
+Client,4
+Output,4
+Permissions,4
+Atomicity,4
+Garbage collection,4
+Integers,4
+Arithmetic operations,4
+Contract-Dependent Implementation,4
+Across platforms,3
+Servlet,3
+Blocking,3
+Looping statements,3
+Buffers,3
+Encryption,3
+Memory leaks,3
+Wrappers,3
+Visibility,3
+Returned value,3
+Security manager,3
+Communication,3
+Logging,3
+Inheritance,3
+Encapsulation,3
+Interface,3
+Operators,3
+Unchecked exceptions,2
+Startup / Loading of code,2
+File paths & names,2
+Singelton,2
+Native methods,2
+Concurrency,2
+Sealing,2
+Code deployment,2
+Dependencies,2
+Runtime,2
+Normalization,2
+Assertions,2
+Deprecated,2
+Seeding,1
+Traffic,1
+Pointer,1
+Hiding,1
+Special Characters,1
+Algorithms,1
+Overwriting,1
+Identifiers,1
+Recovery,1
+Object state,1
+Overflow,1
+Conditional expressions,1
+Random numbers,1
+Volatile,1
+Bitwise operators,1
+Annotation,1
+Computation,1
+Cyclic,1
+Logical operators,1
+Nullpointer,1
+Primitive variables,1
+Order of operation,1
+Naming,1
+Boxed primitives,1
+Shift operations,1
+Data transmission,1
+APIs,1
+Readable code,1
+Parameters,1
+Numbers,1
+Data loading,1
+Environment variables,1

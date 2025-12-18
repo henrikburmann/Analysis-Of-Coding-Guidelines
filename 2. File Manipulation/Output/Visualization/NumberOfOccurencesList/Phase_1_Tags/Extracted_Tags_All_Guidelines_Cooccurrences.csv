@@ -1,0 +1,1231 @@
+Tag1,Tag2,Count
+Class members,Classes,17
+Method Dependencies,Methods,15
+Classes,Methods,14
+Class members,Methods,12
+Input,Sanitization ,11
+Collection & array,Data structures,10
+Synchronization ,Threads,10
+Methods,Overridability,10
+Injection,Input,9
+Accessibility,Classes,9
+Injection,Sanitization ,9
+Locking,Threads,9
+Input,Untrusted input,9
+Input,Validation,9
+Checked exceptions,Exceptions,8
+Accessibility,Class members,8
+Classes,Subclasses & nested class,8
+Floating points,Types,8
+Characters,Charset,8
+Classes,Objects,8
+Objects,Threads,8
+Locking,Synchronization ,7
+Method Dependencies,Threads,7
+Methods,Objects,7
+Input,Method Dependencies,7
+Characters,Strings,7
+Method Dependencies,Streams,7
+Sanitization ,Validation,7
+Classes,Method Dependencies,7
+Comparrision,Equality,7
+Comparrision,Objects,6
+Classes,Finality,6
+Exceptions,Try-catch,6
+Garbage collection,Memory,6
+Memory,Memory leaks,6
+Method Dependencies,Objects,6
+Classes,Cloning & copying,6
+Class members,Overridability,6
+Classes,Overridability,6
+Classes,Declaration,6
+Sanitization ,Untrusted input,6
+Method Dependencies,Serialization,6
+Accessibility,Methods,6
+Conversion & construction,Types,6
+Objects,References,6
+Objects,Synchronization ,6
+Shared artifacts,Threads,6
+Charset,Encoding,5
+Precision,Types,5
+Method Dependencies,Untrusted code,5
+Floating points,Precision,5
+Permissions,Privilige,5
+Mutability,Objects,5
+Thread pools,Threads,5
+Characters,Encoding,5
+Characters,Input,5
+Input,Streams,5
+Method Dependencies,Method Invokation,5
+Accessibility,Declaration,5
+Classes,Comparrision,5
+Class members,Subclasses & nested class,5
+Untrusted input,Validation,5
+Class members,Objects,5
+Encoding,Strings,5
+Error handling,Exceptions,5
+Declaration,Methods,5
+Comparrision,Method Dependencies,5
+Cloning & copying,Defensive copying,5
+Methods,Untrusted code,5
+Classes,Invariants,5
+Class members,Declaration,5
+Garbage collection,Memory leaks,5
+Classes,Mutability,5
+Expressions,Operators,4
+Data structures,Methods,4
+Initialization,Threads,4
+Arguments,Methods,4
+Bytes,Streams,4
+Comparrision,Expressions,4
+Integers,Types,4
+Method Dependencies,Output,4
+Data structures,Method Dependencies,4
+Equality,Method Dependencies,4
+Bytes,Method Dependencies,4
+Expressions,Types,4
+Methods,Parameters,4
+Equality,Objects,4
+Atomicity,Threads,4
+Conversion & construction,Floating points,4
+Arguments,Validation,4
+Methods,Validation,4
+Mutability,References,4
+Defensive copying,Mutability,4
+Methods,Subclasses & nested class,4
+Overridability,Subclasses & nested class,4
+Class members,Method Dependencies,4
+Method Dependencies,Overridability,4
+Declaration,Mutability,4
+Method Invokation,Methods,4
+Classes,Encapsulation,4
+Class members,Mutability,4
+Class members,Encapsulation,4
+Accessibility,Mutability,4
+Class members,Comparrision,4
+Comparrision,Methods,4
+Contract-Dependent Implementation,Objects,4
+Characters,Special Characters,4
+Garbage collection,Objects,4
+Checked exceptions,Try-catch,4
+Conversion & construction,Precision,4
+Collection & array,Method Dependencies,4
+Memory,Types,4
+Injection,Validation,4
+Encryption,Sensitive information,4
+Expressions,References,4
+Strings,Untrusted input,4
+Injection,Untrusted input,4
+Input,Strings,4
+Communication,Returned value,4
+File paths & names,Files,4
+Information leak,Sensitive information,3
+Iteration,Looping statements,3
+Cloning & copying,Mutability,3
+Data structures,Iteration,3
+Arithmetic operations,Operations,3
+Untrusted code,Untrusted input,3
+Error handling,Exceptional conditions,3
+Conditional expressions,Expressions,3
+Class members,Finality,3
+Mutability,Untrusted code,3
+Conversion & construction,Objects,3
+Classes,Untrusted code,3
+Declaration,Naming,3
+Method Invokation,Threads,3
+Method Dependencies,Untrusted input,3
+Identifiers,Naming,3
+Concurrency,Threads,3
+References,Serialization,3
+Operations,Operators,3
+Accessibility,Encapsulation,3
+Exceptions,Unchecked exceptions,3
+Classes,Defensive copying,3
+Shared artifacts,Visibility,3
+Mutability,Threads,3
+Method Invokation,Overridability,3
+Method Dependencies,Subclasses & nested class,3
+Shared artifacts,Synchronization ,3
+Ambiguouity,Overloading,3
+Cloning & copying,Methods,3
+Classes,Inheritance,3
+Checking,Types,3
+Operations,Threads,3
+Methods,Threads,3
+Bytes,Read/write,3
+Privilige,Untrusted code,3
+Cloning & copying,Method Dependencies,3
+Method Dependencies,Termination,3
+Files,Validation,3
+Method Dependencies,Sanitization ,3
+Locking,Objects,3
+Class members,Cloning & copying,3
+Class members,Contract-Dependent Implementation,3
+Expressions,Operations,3
+Threads,Visibility,3
+Contract-Dependent Implementation,Method Dependencies,3
+Input,Readable code,3
+Classes,Serialization,3
+Output,Streams,3
+Expressions,Objects,3
+Comparrision,Types,3
+Communication,Error handling,3
+Initialization,Objects,3
+Classes,Equality,3
+Operators,Types,3
+Contract-Dependent Implementation,Methods,3
+Data structures,Objects,3
+Method Dependencies,Read/write,3
+Comparrision,References,3
+Charset,Strings,3
+Encoding,Input,3
+Equality,References,3
+Equality,Expressions,3
+Memory leaks,Objects,3
+Accessibility,Finality,3
+Cloning & copying,Untrusted input,3
+Accessibility,Overridability,3
+Files,Memory,3
+Finality,Methods,3
+Classes,Contract-Dependent Implementation,3
+Exceptional conditions,Exceptions,3
+Memory,Objects,3
+Declaration,Finality,3
+Accessibility,Subclasses & nested class,3
+Comparrision,Contract-Dependent Implementation,3
+Collection & array,Methods,3
+Bytes,Characters,3
+Bytes,Input,3
+Checking,Method Dependencies,3
+Defensive copying,Untrusted input,3
+Input,Output,3
+Special Characters,Strings,2
+Data structures,Memory leaks,2
+Readable code,Untrusted code,2
+Ambiguouity,Declaration,2
+Collection & array,Iteration,2
+Equality,Methods,2
+Characters,Naming,2
+Input,Untrusted code,2
+Method Invokation,Subclasses & nested class,2
+Contract-Dependent Implementation,Equality,2
+Charset,Naming,2
+Injection,Readable code,2
+Readable code,Sanitization ,2
+Class members,Equality,2
+Injection,Untrusted code,2
+Inheritance,Overridability,2
+Ambiguouity,Naming,2
+Class members,Inheritance,2
+Operations,Types,2
+Finality,Method Dependencies,2
+Deprecated,Method Dependencies,2
+Checking,Methods,2
+Modifiability,Objects,2
+Declaration,References,2
+Accessibility,Untrusted code,2
+Finality,Objects,2
+Error handling,Objects,2
+Encryption,Method Dependencies,2
+Declaration,Objects,2
+Checked exceptions,Error handling,2
+Class members,Initialization,2
+Finality,Modifiability,2
+Declaration,Modifiability,2
+Declaration,Overridability,2
+Conversion & construction,Operations,2
+Declaration,Readable code,2
+Conversion & construction,Expressions,2
+Constants,Declaration,2
+Declaration,Types,2
+Ambiguouity,Methods,2
+Classes,Method Invokation,2
+Class members,Method Invokation,2
+Declaration,Parameters,2
+Accessibility,Method Invokation,2
+Accessibility,Method Dependencies,2
+Declaration,Variable Arity Methods,2
+Methods,Overloading,2
+Methods,Variable Arity Methods,2
+Parameters,Variable Arity Methods,2
+Inheritance,Methods,2
+Compile time,Methods,2
+Modifiability,Mutability,2
+Data structures,Memory,2
+Serialization,Signing,2
+Random numbers,Seeding,2
+Algorithms,Seeding,2
+Garbage collection,References,2
+Buffers,Method Dependencies,2
+JVM,Serialization,2
+Memory,Serialization,2
+Information leak,Memory,2
+Memory leaks,Serialization,2
+Error handling,Returned value,2
+Input,Read/write,2
+References,Threads,2
+Conversion & construction,Initialization,2
+Termination,Threads,2
+Iteration,Threads,2
+References,Streams,2
+Blocking,Threads,2
+Serialization,Streams,2
+Blocking,Operations,2
+Modifiability,Untrusted code,2
+Class members,Threads,2
+Untrusted code,Validation,2
+Collection & array,Objects,2
+Method Dependencies,Synchronization ,2
+Buffers,Input,2
+Buffers,Streams,2
+Initialization,Method Dependencies,2
+Input,Methods,2
+Method Dependencies,Signing,2
+Encryption,Objects,2
+Encryption,Serialization,2
+Client,Servlet,2
+Read/write,Streams,2
+Objects,Serialization,2
+Methods,Streams,2
+Sealing,Signing,2
+Methods,Read/write,2
+Bytes,Methods,2
+Characters,Streams,2
+Output,Read/write,2
+Encoding,Output,2
+Encoding,Method Dependencies,2
+Charset,Method Dependencies,2
+Characters,Method Dependencies,2
+Sensitive information,Serialization,2
+Checking,Security manager,2
+Defensive copying,Method Dependencies,2
+Conversion & construction,Serialization,2
+Threads,Untrusted code,2
+Synchronization ,Untrusted code,2
+Objects,Untrusted code,2
+Exceptional conditions,Invariants,2
+JVM,Termination,2
+Sensitive Code Elements,Untrusted code,2
+Method Invokation,Native methods,2
+JVM,Method Dependencies,2
+Checked exceptions,Unchecked exceptions,2
+Methods,Serialization,2
+Invariants,Try-catch,2
+Method Invokation,Wrappers,2
+Exceptional conditions,Try-catch,2
+Communication,Exceptions,2
+Sensitive Code Elements,Signing,2
+Communication,Exceptional conditions,2
+Methods,Security manager,2
+Native methods,Wrappers,2
+Checked exceptions,Exceptional conditions,2
+Security manager,Validation,2
+Data structures,Garbage collection,2
+Algorithms,Encryption,2
+Objects,Subclasses & nested class,2
+Algorithms,Random numbers,2
+JVM,Untrusted code,2
+Methods,Privilige,2
+Locking,Untrusted code,2
+Sanitization ,Untrusted code,2
+Method Dependencies,Privilige,2
+Method Dependencies,Sensitive information,2
+Classes,Synchronization ,2
+Classes,Locking,2
+Accessibility,Threads,2
+Accessibility,Synchronization ,2
+Accessibility,Locking,2
+Permissions,Sensitive information,2
+Privilige,Validation,2
+Atomicity,Shared artifacts,2
+Privilige,Signing,2
+Objects,Visibility,2
+Operations,Security manager,2
+Operations,Sensitive Code Elements,2
+Objects,Shared artifacts,2
+Mutability,Visibility,2
+Mutability,Shared artifacts,2
+Threads,Volatile,2
+Synchronization ,Visibility,2
+Security manager,Sensitive Code Elements,2
+Methods,Runtime,2
+Data structures,Threads,2
+Class members,Modifiability,2
+Inheritance,Subclasses & nested class,2
+Cloning & copying,References,2
+Cloning & copying,Untrusted code,2
+Defensive copying,References,2
+Defensive copying,Untrusted code,2
+References,Untrusted code,2
+Accessibility,Cloning & copying,2
+Accessibility,Defensive copying,2
+Accessibility,References,2
+Class members,Defensive copying,2
+Method Dependencies,References,2
+Arguments,Input,2
+Classes,Dependencies,2
+Classes,Initialization,2
+Cyclic,Dependencies,2
+Conditional expressions,Types,2
+Cloning & copying,Input,2
+Defensive copying,Input,2
+Classes,References,2
+Integers,Memory,2
+Checking,Input,2
+Arguments,Method Dependencies,2
+Numbers,Precision,2
+Conversion & construction,Integers,2
+Floating points,Integers,2
+Method Dependencies,Parameters,2
+Normalization,Strings,2
+Methods,Types,2
+Characters,Validation,2
+Parameters,Types,2
+Strings,Validation,2
+Encoding,Validation,2
+Charset,Special Characters,2
+References,Types,2
+Arguments,Untrusted input,2
+Information leak,Input,2
+Arguments,Sanitization ,2
+Declaration,Encapsulation,2
+Encapsulation,Mutability,2
+File paths & names,Method Dependencies,2
+Memory,References,2
+Communication,Methods,2
+Checking,Floating points,2
+Files,Input,2
+Expressions,Returned value,2
+Files,Method Dependencies,2
+Bitwise operators,Operators,2
+Method Dependencies,Strings,2
+Data structures,Modifiability,2
+Method Dependencies,Validation,2
+Methods,Returned value,2
+Collection & array,Modifiability,2
+Checking,Exceptional conditions,2
+Declaration,Identifiers,2
+Sanitization ,Strings,2
+File paths & names,Validation,2
+Exceptional conditions,Types,2
+Checking,Operations,2
+Exceptions,Objects,2
+Exceptional conditions,Floating points,2
+Comparrision,Floating points,2
+Characters,Injection,1
+Data transmission,Sensitive information,1
+Method Dependencies,Runtime,1
+Injection,Special Characters,1
+Data structures,Files,1
+Encryption,Random numbers,1
+Information leak,Sensitive Code Elements,1
+Input,Runtime,1
+Injection,Runtime,1
+Injection,Method Dependencies,1
+Characters,Sanitization ,1
+Characters,Normalization,1
+Encryption,Seeding,1
+Data transmission,Method Dependencies,1
+Files,Naming,1
+Objects,Pointer,1
+Interface,Pointer,1
+Runtime,Untrusted input,1
+Runtime,Sanitization ,1
+Characters,Data loading,1
+Security manager,Wrappers,1
+Characters,Compiler,1
+Validation,Wrappers,1
+APIs,Method Invokation,1
+Special Characters,Validation,1
+APIs,Native methods,1
+APIs,Startup / Loading of code,1
+APIs,Wrappers,1
+Method Invokation,Startup / Loading of code,1
+Sanitization ,Special Characters,1
+Arguments,Runtime,1
+Startup / Loading of code,Wrappers,1
+Input,Special Characters,1
+Interface,Objects,1
+Native methods,Startup / Loading of code,1
+Iteration,Memory leaks,1
+Data structures,Serialization,1
+Encoding,Sanitization ,1
+Characters,File paths & names,1
+Native methods,Security manager,1
+Streams,Validation,1
+Readable code,Validation,1
+Output,Validation,1
+Output,Sanitization ,1
+Output,Readable code,1
+Characters,Files,1
+Encoding,Readable code,1
+Files,Iteration,1
+Naming,Readable code,1
+Characters,Readable code,1
+Charset,File paths & names,1
+Files,Readable code,1
+Charset,Files,1
+Arguments,Injection,1
+Charset,Readable code,1
+File paths & names,Naming,1
+Servlet,Singelton,1
+Information leak,Singelton,1
+Information leak,Servlet,1
+Client,Singelton,1
+Files,Memory leaks,1
+Files,Serialization,1
+Files,Threads,1
+Iteration,Memory,1
+File paths & names,Readable code,1
+Iteration,Serialization,1
+Memory,Threads,1
+Memory leaks,Threads,1
+Serialization,Threads,1
+Files,Streams,1
+Sanitization ,Streams,1
+Iteration,Modifiability,1
+Contract-Dependent Implementation,Conversion & construction,1
+Contract-Dependent Implementation,Singelton,1
+Conversion & construction,Singelton,1
+Objects,Singelton,1
+Client,Information leak,1
+Native methods,Validation,1
+Signing,Untrusted code,1
+Methods,Wrappers,1
+Classes,Naming,1
+Initialization,Overwriting,1
+Interface,Method Dependencies,1
+Interface,Overwriting,1
+Method Dependencies,Overwriting,1
+JVM,Untrusted input,1
+JVM,Validation,1
+Serialization,Untrusted code,1
+Serialization,Untrusted input,1
+Serialization,Validation,1
+Classes,Identifiers,1
+Dependencies,Initialization,1
+Information leak,Method Dependencies,1
+Information leak,Permissions,1
+Information leak,Privilige,1
+Information leak,Untrusted code,1
+Method Dependencies,Permissions,1
+Cyclic,Initialization,1
+Permissions,Untrusted code,1
+Privilige,Sensitive information,1
+Classes,Cyclic,1
+Sensitive information,Untrusted code,1
+Arguments,Privilige,1
+Arguments,Untrusted code,1
+Initialization,Interface,1
+Collection & array,Looping statements,1
+Injection,Strings,1
+Memory leaks,Streams,1
+Conversion & construction,Method Dependencies,1
+Conversion & construction,Method Invokation,1
+Conversion & construction,Methods,1
+Conversion & construction,Overridability,1
+Expressions,Methods,1
+Initialization,Method Invokation,1
+Initialization,Methods,1
+Initialization,Overridability,1
+Initialization,Serialization,1
+Method Invokation,Serialization,1
+Overridability,Serialization,1
+Garbage collection,JVM,1
+Communication,Expressions,1
+Garbage collection,Serialization,1
+Garbage collection,Streams,1
+JVM,Memory,1
+JVM,Memory leaks,1
+JVM,References,1
+Looping statements,Modifiability,1
+JVM,Streams,1
+Data structures,Looping statements,1
+Memory,Streams,1
+Memory leaks,References,1
+Privilige,Sanitization ,1
+Privilige,Untrusted input,1
+Servlet,Validation,1
+Sanitization ,Servlet,1
+Modifiability,Strings,1
+Overridability,Permissions,1
+Overridability,Privilige,1
+Permissions,Subclasses & nested class,1
+Privilige,Subclasses & nested class,1
+Operations,Privilige,1
+Operations,Signing,1
+Privilige,Sensitive Code Elements,1
+Input,Modifiability,1
+Sealing,Sensitive Code Elements,1
+Sealing,Untrusted code,1
+Compiler,Special Characters,1
+Environment variables,JVM,1
+Across platforms,Code deployment,1
+Accessibility,Native methods,1
+Accessibility,Security manager,1
+Accessibility,Validation,1
+Accessibility,Wrappers,1
+Characters,Untrusted input,1
+Method Invokation,Security manager,1
+Method Invokation,Validation,1
+Characters,Modifiability,1
+Methods,Native methods,1
+Methods,Permissions,1
+Method Invokation,Privilige,1
+Method Invokation,Permissions,1
+Input,Servlet,1
+Checking,Cloning & copying,1
+Checking,Defensive copying,1
+Checking,Untrusted code,1
+Checking,Untrusted input,1
+Classes,Data loading,1
+Classes,Startup / Loading of code,1
+Data loading,Startup / Loading of code,1
+Data loading,Untrusted code,1
+Startup / Loading of code,Untrusted code,1
+Checking,Sensitive Code Elements,1
+Injection,Servlet,1
+Classes,Privilige,1
+Modifiability,Validation,1
+Accessibility,JVM,1
+Class members,JVM,1
+Classes,JVM,1
+JVM,Methods,1
+Modifiability,Untrusted input,1
+Signing,Validation,1
+Class members,Permissions,1
+Class members,Privilige,1
+Classes,Permissions,1
+Compiler,Data loading,1
+File paths & names,Streams,1
+Compiler,Strings,1
+Checked exceptions,Checking,1
+Overloading,Readable code,1
+Ambiguouity,Compile time,1
+Ambiguouity,Runtime,1
+Compile time,Overloading,1
+Compile time,Runtime,1
+Overloading,Runtime,1
+Cloning & copying,Parameters,1
+Defensive copying,Methods,1
+Defensive copying,Parameters,1
+Input,Parameters,1
+Methods,Untrusted input,1
+Parameters,Untrusted input,1
+Cloning & copying,Objects,1
+Collection & array,Returned value,1
+Data structures,Returned value,1
+Comparrision,Encryption,1
+Encryption,Equality,1
+Encoding,Untrusted input,1
+Encoding,Normalization,1
+Error handling,Unchecked exceptions,1
+Assumptions,Checked exceptions,1
+Assumptions,Checking,1
+Assumptions,Exceptions,1
+Ambiguouity,Readable code,1
+Invariants,Methods,1
+Finality,Invariants,1
+Modifiability,Sensitive Code Elements,1
+Buffers,Objects,1
+Collection & array,Containters,1
+Collection & array,Garbage collection,1
+Collection & array,Memory,1
+Collection & array,Memory leaks,1
+Containters,Data structures,1
+Containters,Garbage collection,1
+Containters,Memory,1
+Containters,Memory leaks,1
+Containters,Objects,1
+Modifiability,Wrappers,1
+Extensibility,Methods,1
+Mutability,Sensitive Code Elements,1
+Mutability,Wrappers,1
+Objects,Sensitive Code Elements,1
+Objects,Wrappers,1
+Sensitive Code Elements,Wrappers,1
+Untrusted code,Wrappers,1
+Overridability,Untrusted code,1
+Classes,Extensibility,1
+Extensibility,Finality,1
+Extensibility,Invariants,1
+Assumptions,Files,1
+Checked exceptions,Files,1
+Data loading,Special Characters,1
+Checking,Exceptions,1
+Declaration,Threads,1
+Declaration,Volatile,1
+Mutability,Volatile,1
+Objects,Volatile,1
+References,Volatile,1
+Annotation,Concurrency,1
+Annotation,Readable code,1
+Annotation,Threads,1
+Concurrency,Readable code,1
+Readable code,Threads,1
+Annotation,Documentation,1
+Annotation,Scope,1
+Documentation,Scope,1
+Conditional expressions,Looping statements,1
+Documentation,Readable code,1
+Dead code,Readable code,1
+Completeness,Conditional expressions,1
+Completeness,Logicallity,1
+Conditional expressions,Logicallity,1
+Memory,Sensitive information,1
+Assertions,Error handling,1
+Assertions,Runtime,1
+Error handling,Runtime,1
+Overloading,Serialization,1
+Operations,Serialization,1
+Operations,Overloading,1
+Authorization,Method Dependencies,1
+Checking,Files,1
+Exceptions,Files,1
+Client,Encryption,1
+Client,Permissions,1
+Client,Sensitive information,1
+Encryption,Permissions,1
+Cyclic,Method Dependencies,1
+Cyclic,References,1
+Cyclic,Serialization,1
+Cyclic,Streams,1
+Authorization,Methods,1
+Method Dependencies,Overloading,1
+Authorization,Untrusted code,1
+Permissions,Security manager,1
+Privilige,Security manager,1
+Arguments,Security manager,1
+Arguments,Sensitive Code Elements,1
+Methods,Sensitive Code Elements,1
+Sensitive Code Elements,Validation,1
+Modifiability,References,1
+Modifiability,Serialization,1
+Method Dependencies,Operations,1
+Buffers,Memory leaks,1
+Buffers,Memory,1
+Buffers,Garbage collection,1
+Input,Normalization,1
+Ambiguouity,Parameters,1
+Ambiguouity,Variable Arity Methods,1
+Declaration,Overloading,1
+Logging,Untrusted input,1
+Logging,Sanitization ,1
+Methods,Naming,1
+Input,Logging,1
+Injection,Logging,1
+Naming,Overloading,1
+Naming,Parameters,1
+Naming,Variable Arity Methods,1
+Overloading,Parameters,1
+Overloading,Variable Arity Methods,1
+Information leak,Untrusted input,1
+Checking,Compile time,1
+Checking,Declaration,1
+Checking,Parameters,1
+Checking,Variable Arity Methods,1
+Compile time,Declaration,1
+Information leak,Sanitization ,1
+Compile time,Parameters,1
+Compile time,Types,1
+Compile time,Variable Arity Methods,1
+File paths & names,Input,1
+Ordinals,Types,1
+Enums,Types,1
+Declaration,Scope,1
+Data loading,Strings,1
+Files,Sanitization ,1
+Characters,Identifiers,1
+Charset,Identifiers,1
+Ambiguouity,Identifiers,1
+Ambiguouity,Subscopes,1
+Declaration,Subscopes,1
+Identifiers,Subscopes,1
+Naming,Subscopes,1
+Declaration,Garbage collection,1
+Garbage collection,Scope,1
+Enums,Ordinals,1
+Constants,Readable code,1
+Constants,Types,1
+File paths & names,Sanitization ,1
+Readable code,Types,1
+Constants,Encoding,1
+Constants,Initialization,1
+Constants,Relationships,1
+Encoding,Initialization,1
+Encoding,Relationships,1
+Initialization,Relationships,1
+Types,Variable Arity Methods,1
+Constants,Finality,1
+Constants,Modifiability,1
+Bytes,Encoding,1
+Returned value,Types,1
+Conversion & construction,Operators,1
+Across platforms,Floating points,1
+Across platforms,Modifiers,1
+Floating points,Modifiers,1
+Floating points,Normalization,1
+Floating points,Numbers,1
+Normalization,Numbers,1
+Normalization,Precision,1
+Bytes,Charset,1
+Bytes,Special Characters,1
+Operations,Returned value,1
+Bytes,Strings,1
+Encoding,Special Characters,1
+Method Dependencies,Special Characters,1
+Charset,Input,1
+Accessibility,Modifiers,1
+Class members,Modifiers,1
+Classes,Modifiers,1
+Encapsulation,Methods,1
+Encapsulation,Modifiers,1
+Methods,Modifiers,1
+Normalization,Untrusted input,1
+Integers,Returned value,1
+Constants,Mutability,1
+Bitwise operators,Logical operators,1
+Finality,Mutability,1
+Information leak,Logging,1
+Assignments,Comparrision,1
+Assignments,Conditional expressions,1
+Assignments,Expressions,1
+Comparrision,Conditional expressions,1
+Looping statements,Readable code,1
+Conditional expressions,Order of operation,1
+Bitwise operators,Conditional expressions,1
+Bitwise operators,Expressions,1
+Conditional expressions,Logical operators,1
+Integers,Operations,1
+Conditional expressions,Operators,1
+Expressions,Logical operators,1
+Logical operators,Operators,1
+Information leak,Injection,1
+Conversion & construction,Returned value,1
+Expressions,Floating points,1
+Expressions,Integers,1
+Normalization,Validation,1
+Floating points,Operations,1
+Floating points,Returned value,1
+Privilige,Serialization,1
+Exceptions,References,1
+Conversion & construction,Privilige,1
+Checked exceptions,Runtime,1
+Exceptions,Input,1
+Exceptions,Sensitive information,1
+Looping statements,Types,1
+Input,Sensitive information,1
+Exceptions,Logging,1
+Logging,Try-catch,1
+Looping statements,Precision,1
+Error handling,Invariants,1
+Error handling,Object state,1
+Error handling,Recovery,1
+Error handling,Try-catch,1
+Exceptional conditions,Object state,1
+Exceptional conditions,Objects,1
+Exceptional conditions,Recovery,1
+Invariants,Object state,1
+Invariants,Objects,1
+Invariants,Recovery,1
+Object state,Objects,1
+Object state,Recovery,1
+Object state,Try-catch,1
+Objects,Recovery,1
+Objects,Try-catch,1
+Recovery,Try-catch,1
+Exceptions,Information leak,1
+Arguments,Sensitive information,1
+Arguments,Information leak,1
+Numbers,Types,1
+Comparrision,Operations,1
+Methods,Mutability,1
+Methods,Operations,1
+Arithmetic operations,Shift operations,1
+Mutability,Operations,1
+Objects,Operations,1
+Arithmetic operations,Logical operators,1
+Integers,Precision,1
+Garbage collection,Methods,1
+Checked exceptions,Communication,1
+Checked exceptions,Invariants,1
+Arguments,Exceptions,1
+Conversion & construction,Numbers,1
+Strings,Types,1
+Communication,Invariants,1
+Communication,Try-catch,1
+Floating points,Strings,1
+Comparrision,Strings,1
+Objects,Types,1
+Exceptions,Invariants,1
+Objects,Precision,1
+Floating points,Objects,1
+Checked exceptions,Methods,1
+Exceptions,Methods,1
+Invariants,Serialization,1
+Exceptions,Runtime,1
+Conditional expressions,Floating points,1
+Mutability,Synchronization ,1
+Conditional expressions,Exceptional conditions,1
+Checking,Validation,1
+Checking,Conditional expressions,1
+Comparrision,Exceptional conditions,1
+Atomicity,Operations,1
+Operations,Shared artifacts,1
+Atomicity,Methods,1
+Atomicity,Objects,1
+Atomicity,Bytes,1
+Atomicity,Read/write,1
+Atomicity,Types,1
+Checking,Comparrision,1
+Bytes,Threads,1
+Bytes,Types,1
+Read/write,Threads,1
+Read/write,Types,1
+Threads,Types,1
+Computation,Types,1
+Accessibility,Objects,1
+Computation,Precision,1
+Computation,Floating points,1
+Visibility,Volatile,1
+Conditional expressions,Input,1
+Synchronization ,Volatile,1
+Input,Types,1
+Iteration,Types,1
+Methods,Try-catch,1
+Runtime,Try-catch,1
+Iteration,Precision,1
+Floating points,Looping statements,1
+Try-catch,Unchecked exceptions,1
+Floating points,Iteration,1
+Conversion & construction,Looping statements,1
+Conversion & construction,Iteration,1
+Types,Validation,1
+Termination,Untrusted code,1
+Conditional expressions,Validation,1
+Primitive variables,Shared artifacts,1
+Primitive variables,Synchronization ,1
+Primitive variables,Threads,1
+Primitive variables,Visibility,1
+Primitive variables,Volatile,1
+Floating points,Validation,1
+Floating points,Input,1
+Exceptional conditions,Validation,1
+Shared artifacts,Volatile,1
+Exceptional conditions,Input,1
+Comparrision,Mutability,1
+Classes,Operations,1
+Class members,Operations,1
+Logical operators,Operations,1
+Client,Mutability,1
+Client,References,1
+Client,Untrusted code,1
+Input,Mutability,1
+Declaration,Untrusted code,1
+Encapsulation,Untrusted input,1
+Encapsulation,Input,1
+Arguments,Assertions,1
+Assertions,Methods,1
+Assertions,Validation,1
+Annotation,Checking,1
+Annotation,Classes,1
+Annotation,Deprecated,1
+Annotation,Finality,1
+Annotation,Method Dependencies,1
+Annotation,Methods,1
+Checking,Classes,1
+Checking,Deprecated,1
+Checking,Finality,1
+Defensive copying,Encapsulation,1
+Classes,Deprecated,1
+Cloning & copying,Encapsulation,1
+Deprecated,Finality,1
+Client,Declaration,1
+Mutability,Untrusted input,1
+Accessibility,Client,1
+Declaration,Error handling,1
+Accessibility,Modifiability,1
+Encapsulation,Subclasses & nested class,1
+Declaration,Subclasses & nested class,1
+Class members,Error handling,1
+Class members,Exceptions,1
+Sensitive Code Elements,Sensitive information,1
+Invariants,Sensitive information,1
+Classes,Error handling,1
+Classes,Exceptions,1
+Invariants,Sensitive Code Elements,1
+Declaration,Exceptions,1
+Classes,Sensitive Code Elements,1
+Declaration,Initialization,1
+Cloning & copying,Sensitive information,1
+Cloning & copying,Sensitive Code Elements,1
+Error handling,Finality,1
+Error handling,Initialization,1
+Cloning & copying,Invariants,1
+Exceptions,Finality,1
+Exceptions,Initialization,1
+Finality,Initialization,1
+Classes,Sensitive information,1
+Classes,Untrusted input,1
+Deprecated,Methods,1
+Classes,Input,1
+Across platforms,Charset,1
+Hiding,Overridability,1
+JVM,Strings,1
+Encoding,JVM,1
+Charset,JVM,1
+Characters,JVM,1
+Across platforms,Strings,1
+Across platforms,JVM,1
+Across platforms,Encoding,1
+Comparrision,Overridability,1
+Comparrision,Subclasses & nested class,1
+Across platforms,Characters,1
+Hiding,Inheritance,1
+Comparrision,Special Characters,1
+Contract-Dependent Implementation,Overridability,1
+Contract-Dependent Implementation,Subclasses & nested class,1
+Charset,Comparrision,1
+Characters,Comparrision,1
+Equality,Overridability,1
+Equality,Subclasses & nested class,1
+Operations,Shift operations,1
+Logical operators,Shift operations,1
+Objects,Overridability,1
+Hiding,Methods,1
+Declaration,Inheritance,1
+Class members,Untrusted input,1
+Invariants,Mutability,1
+Class members,Input,1
+Class members,References,1
+Accessibility,Inheritance,1
+Invariants,Subclasses & nested class,1
+Inheritance,Invariants,1
+Dependencies,Subclasses & nested class,1
+Dependencies,Invariants,1
+Cloning & copying,Finality,1
+Dependencies,Inheritance,1
+Cloning & copying,Method Invokation,1
+Cloning & copying,Overridability,1
+Declaration,Hiding,1
+Cloning & copying,Subclasses & nested class,1
+Finality,Method Invokation,1
+Finality,Overridability,1
+Finality,Subclasses & nested class,1
+Encapsulation,Invariants,1
+Declaration,Invariants,1
+Class members,Invariants,1
+Accessibility,Invariants,1
+Class members,Hiding,1
+Classes,Hiding,1
+Arithmetic operations,Types,1
+Arithmetic operations,Precision,1
+Classes,Threads,1
+Arguments,Types,1
+Boxed primitives,Types,1
+Charset,Output,1
+Charset,Read/write,1
+Encoding,Integers,1
+Boxed primitives,References,1
+Boxed primitives,Operators,1
+Encoding,Read/write,1
+Integers,Method Dependencies,1
+Integers,Output,1
+Integers,Read/write,1
+Boxed primitives,Expressions,1
+Boxed primitives,Equality,1
+Bytes,Collection & array,1
+Bytes,Data structures,1
+Boxed primitives,Comparrision,1
+Bytes,Output,1
+Collection & array,Input,1
+Collection & array,Output,1
+Collection & array,Read/write,1
+Collection & array,Streams,1
+Data structures,Input,1
+Data structures,Output,1
+Data structures,Read/write,1
+Charset,Integers,1
+Checking,Streams,1
+Comparrision,Operators,1
+Across platforms,Output,1
+Arguments,Data structures,1
+Bytes,Wrappers,1
+Arguments,Collection & array,1
+Characters,Wrappers,1
+Input,Wrappers,1
+Streams,Wrappers,1
+Across platforms,Blocking,1
+Across platforms,Buffers,1
+Across platforms,Input,1
+Across platforms,Method Dependencies,1
+Across platforms,Streams,1
+Characters,Checking,1
+Blocking,Buffers,1
+Blocking,Input,1
+Blocking,Method Dependencies,1
+Blocking,Output,1
+Blocking,Streams,1
+Buffers,Output,1
+Operators,References,1
+Equality,Types,1
+Bytes,Checking,1
+Equality,Operators,1
+Data structures,Streams,1
+Methods,Output,1
+Expressions,Method Dependencies,1
+Sealing,Serialization,1
+Nullpointer,References,1
+Encryption,Sealing,1
+Nullpointer,Objects,1
+Expressions,Nullpointer,1
+Encryption,Signing,1
+Objects,Sealing,1
+Objects,Sensitive information,1
+Classes,Modifiability,1
+Objects,Signing,1
+Sealing,Sensitive information,1
+Exceptions,Nullpointer,1
+Methods,Signing,1
+Sensitive information,Signing,1
+Exceptions,Expressions,1
+Checking,Serialization,1
+Method Dependencies,Security manager,1
+Security manager,Serialization,1
+Serialization,Subclasses & nested class,1
+Accessibility,Serialization,1
+Defensive copying,Serialization,1
+Method Dependencies,Mutability,1
+Mutability,Serialization,1
+Collection & array,Comparrision,1
+Collection & array,Equality,1
+Data structures,References,1
+Output,Servlet,1
+Data structures,Expressions,1
+Logging,Sensitive information,1
+Error handling,JVM,1
+Error handling,Method Dependencies,1
+Error handling,Termination,1
+Client,Method Dependencies,1
+Client,Output,1
+Data structures,Equality,1
+Client,Streams,1
+Method Dependencies,Servlet,1
+Servlet,Streams,1
+Collection & array,Expressions,1
+Conversion & construction,File paths & names,1
+Conversion & construction,Files,1
+Conversion & construction,Validation,1
+Classes,Interface,1
+Comparrision,Data structures,1
+Interface,Serialization,1
+Declaration,Method Dependencies,1
+Declaration,Serialization,1
+Declaration,Signing,1
+Collection & array,References,1
+Arguments,Parameters,1
+Buffers,Wrappers,1
+Finality,Locking,1
+Collection & array,Parameters,1
+Class members,Untrusted code,1
+Locking,Methods,1
+Locking,Modifiability,1
+Methods,Modifiability,1
+Methods,Synchronization ,1
+Arithmetic operations,Bitwise operators,1
+Modifiability,Synchronization ,1
+Modifiability,Threads,1
+Overflow,Types,1
+Accessibility,Shared artifacts,1
+Locking,Shared artifacts,1
+Exceptional conditions,Locking,1
+Exceptional conditions,Threads,1
+Blocking,Locking,1
+Operators,Overflow,1
+Memory,Overflow,1
+Locking,Operations,1
+Client,Locking,1
+Client,Threads,1
+Memory,Operators,1
+Integers,Overflow,1
+Iteration,Method Dependencies,1
+Iteration,Method Invokation,1
+Arithmetic operations,Operators,1
+Class members,Synchronization ,1
+Class members,Locking,1
+Locking,Method Dependencies,1
+Finality,Synchronization ,1
+Finality,Threads,1
+Finality,Untrusted code,1
+Arithmetic operations,Floating points,1
+Arithmetic operations,Computation,1
+Arithmetic operations,Checking,1
+Operators,Readable code,1
+Operations,Readable code,1
+Bitwise operators,Readable code,1
+Classes,Returned value,1
+Locking,Returned value,1
+Arithmetic operations,Readable code,1
+Locking,Subclasses & nested class,1
+Method Dependencies,Returned value,1
+Objects,Returned value,1
+Returned value,Subclasses & nested class,1
+Returned value,Synchronization ,1
+Subclasses & nested class,Synchronization ,1
+Bitwise operators,Operations,1
+Collection & array,Synchronization ,1
+Collection & array,Threads,1
+Data structures,Synchronization ,1
+Integers,Operators,1
+Blocking,Termination,1
+Operations,Termination,1
+Files,Garbage collection,1
+Read/write,Shared artifacts,1
+Files,Permissions,1
+Communication,Files,1
+Error handling,Files,1
+Files,Returned value,1
+Files,Information leak,1
+Method Dependencies,Types,1
+Files,Termination,1
+Information leak,Termination,1
+Memory,Termination,1
+Data structures,Types,1
+Expressions,Order of operation,1
+Buffers,Collection & array,1
+Buffers,Data structures,1
+Data structures,Parameters,1
+Buffers,Methods,1
+Buffers,Untrusted code,1
+Collection & array,Untrusted code,1
+Data structures,Untrusted code,1
+Buffers,Bytes,1
+Buffers,Characters,1
+Collection & array,Types,1
+Input,Shared artifacts,1
+Files,Shared artifacts,1
+Deprecated,Termination,1
+Objects,Read/write,1
+Deprecated,Threads,1
+Assertions,Expressions,1
+Thread pools,Traffic,1
+Threads,Traffic,1
+Concurrency,Thread pools,1
+Order of operation,Read/write,1
+Method Dependencies,Thread pools,1
+Error handling,Thread pools,1
+Error handling,Threads,1
+Initialization,Thread pools,1
+Concurrency,Methods,1
+Files,Read/write,1
+Concurrency,Overridability,1
+Overridability,Threads,1
+Objects,Order of operation,1
+Conversion & construction,References,1
+Conversion & construction,Threads,1
+Initialization,References,1
+Expressions,Read/write,1
+Initialization,Mutability,1
+Initialization,Shared artifacts,1
+Initialization,Visibility,1
+Algorithms,Method Dependencies,1

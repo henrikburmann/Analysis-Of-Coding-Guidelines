@@ -8,53 +8,39 @@ from community import community_louvain
 # CONFIG
 # ----------------------------
 
-# Tag descriptor matrices (binary)
-TAGS_ALL_GUIDELINES_FILE = "../2. File Manipulation/Output/Tags/Extracted_Tags_All_Guidelines.csv"
-TAGS_ONLY_RULES_FILE     = "../2. File Manipulation/Output/Tags/Extracted_Tags_Only_Rules.csv"
+# P1 descriptor matrices (binary)
+P1_TAGS_ALL_GUIDELINES_FILE = "../2. File Manipulation/Output/Phase 1/Extracted_Tags_All_Guidelines.csv"
+P1_TAGS_ONLY_RULES_FILE     = "../2. File Manipulation/Output/Phase 1/Extracted_Tags_Only_Rules.csv"
 
-TAGS_CLUSTER_DIR = "Output/Clusters/Tags"
-os.makedirs(TAGS_CLUSTER_DIR, exist_ok=True)
+P1_CLUSTER_DIR = "Output/Clusters/Phase 1"
+os.makedirs(P1_CLUSTER_DIR, exist_ok=True)
 
-# Keyword descriptor matrices (binary)
-KEYWORDS_ALL_GUIDELINES_FILE = "../2. File Manipulation/Output/Keywords/Extracted_Keywords_All_Guidelines.csv"
-KEYWORDS_ONLY_RULES_FILE     = "../2. File Manipulation/Output/Keywords/Extracted_Keywords_Only_Rules.csv"
+# P2 descriptor matrices (binary)
+P2_TAGS_ALL_GUIDELINES_FILE = "../2. File Manipulation/Output/Phase 2/Extracted_Tags_All_Guidelines.csv"
+P2_TAGS_ONLY_RULES_FILE     = "../2. File Manipulation/Output/Phase 2/Extracted_Tags_Only_Rules.csv"
 
-KEYWORDS_CLUSTER_DIR = "Output/Clusters/Keywords"
-os.makedirs(KEYWORDS_CLUSTER_DIR, exist_ok=True)
+P2_CLUSTER_DIR = "Output/Clusters/Phase 2"
+os.makedirs(P2_CLUSTER_DIR, exist_ok=True)
 
 # Global Jaccard threshold
-MIN_JACCARD = 0.05
+MIN_JACCARD = 0.00
 
 
 def cluster_descriptors(input_file: str, min_occ: int, is_rules: bool, kind: str):
-    """
-    Build Jaccard + Louvain clusters for binary descriptor matrices.
 
-    Parameters
-    ----------
-    input_file : str
-        Path to the CSV with binary descriptors (first col = rule code, rest = descriptors).
-    min_occ : int
-        Minimum number of rules a descriptor must appear in to be included (e.g., 1 or 2).
-    is_rules : bool
-        True for "Only_Rules", False for "All_Guidelines".
-    kind : str
-        "Tags" or "Keywords" (affects output directory and label column name).
-    """
-
-    if kind not in {"Tags", "Keywords"}:
-        raise ValueError("kind must be 'Tags' or 'Keywords'")
+    if kind not in {"P1", "P2"}:
+        raise ValueError("kind must be 'P1' or 'P2'")
 
     scope = "Only_Rules" if is_rules else "All_Guidelines"
     freq_name = "Min2" if min_occ >= 2 else "All"
 
     # Choose output directory and descriptor label name based on kind
-    if kind == "Tags":
-        cluster_dir = TAGS_CLUSTER_DIR
-        label_col = "Tag"
+    if kind == "P1":
+        cluster_dir = P1_CLUSTER_DIR
+        label_col = "Phase 1"
     else:
-        cluster_dir = KEYWORDS_CLUSTER_DIR
-        label_col = "Keyword"
+        cluster_dir = P2_CLUSTER_DIR
+        label_col = "Phase 2"
 
     output_filename = f"Clusters_{kind}_{scope}_{freq_name}.csv"
     output_path = os.path.join(cluster_dir, output_filename)
@@ -85,6 +71,7 @@ def cluster_descriptors(input_file: str, min_occ: int, is_rules: bool, kind: str
     descriptor_names = descriptor_names_full[mask]
     descriptor_freq = descriptor_freq_full[mask]
 
+
     if len(descriptor_names) == 0:
         print("⚠️ No descriptors meet minimum occurrence threshold. Skipping.")
         return
@@ -103,12 +90,22 @@ def cluster_descriptors(input_file: str, min_occ: int, is_rules: bool, kind: str
     union_matrix = descriptor_freq[:, None] + descriptor_freq[None, :] - co_matrix
 
     # Jaccard similarity
+    # Creates a symmetrical similarity matrix
     jaccard_matrix = np.divide(
         co_matrix,
         union_matrix,
         out=np.zeros_like(co_matrix, float),
         where=union_matrix != 0
     )
+
+    jaccard_df = pd.DataFrame(
+    jaccard_matrix,
+    index=descriptor_names,
+    columns=descriptor_names
+    )
+
+    jaccard_df.to_csv(output_path)
+    print(jaccard_df)
 
     # Add edges where Jaccard >= threshold
     edges = []
@@ -142,25 +139,25 @@ def cluster_descriptors(input_file: str, min_occ: int, is_rules: bool, kind: str
 
 if __name__ == "__main__":
     # ----------------------------
-    # TAGS
+    # PHASE 1
     # ----------------------------
     # All guidelines — with and without Min2
-    cluster_descriptors(TAGS_ALL_GUIDELINES_FILE, min_occ=1, is_rules=False, kind="Tags")
-    cluster_descriptors(TAGS_ALL_GUIDELINES_FILE, min_occ=2, is_rules=False, kind="Tags")
+    cluster_descriptors(P1_TAGS_ALL_GUIDELINES_FILE, min_occ=1, is_rules=False, kind="P1")
+    cluster_descriptors(P1_TAGS_ALL_GUIDELINES_FILE, min_occ=2, is_rules=False, kind="P1")
 
     # Only rules — with and without Min2
-    cluster_descriptors(TAGS_ONLY_RULES_FILE, min_occ=1, is_rules=True, kind="Tags")
-    cluster_descriptors(TAGS_ONLY_RULES_FILE, min_occ=2, is_rules=True, kind="Tags")
+    cluster_descriptors(P1_TAGS_ONLY_RULES_FILE, min_occ=1, is_rules=True, kind="P1")
+    cluster_descriptors(P1_TAGS_ONLY_RULES_FILE, min_occ=2, is_rules=True, kind="P1")
 
     # ----------------------------
-    # KEYWORDS
+    # PHASE 2
     # ----------------------------
     # All guidelines — with and without Min2
-    cluster_descriptors(KEYWORDS_ALL_GUIDELINES_FILE, min_occ=1, is_rules=False, kind="Keywords")
-    cluster_descriptors(KEYWORDS_ALL_GUIDELINES_FILE, min_occ=2, is_rules=False, kind="Keywords")
+    cluster_descriptors(P2_TAGS_ALL_GUIDELINES_FILE, min_occ=1, is_rules=False, kind="P2")
+    cluster_descriptors(P2_TAGS_ALL_GUIDELINES_FILE, min_occ=2, is_rules=False, kind="P2")
 
     # Only rules — with and without Min2
-    cluster_descriptors(KEYWORDS_ONLY_RULES_FILE, min_occ=1, is_rules=True, kind="Keywords")
-    cluster_descriptors(KEYWORDS_ONLY_RULES_FILE, min_occ=2, is_rules=True, kind="Keywords")
+    cluster_descriptors(P2_TAGS_ONLY_RULES_FILE, min_occ=1, is_rules=True, kind="P2")
+    cluster_descriptors(P2_TAGS_ONLY_RULES_FILE, min_occ=2, is_rules=True, kind="P2")
 
-    print("\n📌 Descriptor clustering (Tags + Keywords) complete.")
+    print("\n📌 Descriptor clustering complete.")

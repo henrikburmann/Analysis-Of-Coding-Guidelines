@@ -10,37 +10,37 @@ from scipy.stats import chi2_contingency, spearmanr
 # Metavariables file from earlier split: Rule code + meta cols (Severity, Likelihood, etc.)
 METAVARS_FILE = "../2. File Manipulation/Output/Metavariables/Metavariables.csv"
 
-# Tag data files (binary matrices, no meta)
-TAGS_ONLY_RULES_FILE      = "../2. File Manipulation/Output/Tags/Extracted_Tags_Only_Rules.csv"
-TAGS_ALL_GUIDELINES_FILE  = "../2. File Manipulation/Output/Tags/Extracted_Tags_All_Guidelines.csv"
+# Phase 1 data files (binary matrices, no meta)
+P1_TAGS_ONLY_RULES_FILE      = "../2. File Manipulation/Output/Phase 1/Extracted_Tags_Only_Rules.csv"
+P1_TAGS_ALL_GUIDELINES_FILE  = "../2. File Manipulation/Output/Phase 1/Extracted_Tags_All_Guidelines.csv"
 
-# Keyword data files (binary matrices, no meta)
-KEYWORDS_ONLY_RULES_FILE     = "../2. File Manipulation/Output/Keywords/Extracted_Keywords_Only_Rules.csv"
-KEYWORDS_ALL_GUIDELINES_FILE = "../2. File Manipulation/Output/Keywords/Extracted_Keywords_All_Guidelines.csv"
+# Phase 2 data files (binary matrices, no meta)
+P2_TAGS_ONLY_RULES_FILE     = "../2. File Manipulation/Output/Phase 2/Extracted_Tags_Only_Rules.csv"
+P2_TAGS_ALL_GUIDELINES_FILE = "../2. File Manipulation/Output/Phase 2/Extracted_Tags_All_Guidelines.csv"
 
 # Cluster files (as produced by your clustering scripts)
-TAGS_CLUSTER_DIR     = "../3. Clustering/Output/Clusters/Tags"
-KEYWORDS_CLUSTER_DIR = "../3. Clustering/Output/Clusters/Keywords"
+P1_CLUSTER_DIR     = "../3. Clustering/Output/Clusters/Phase 1"
+P2_CLUSTER_DIR = "../3. Clustering/Output/Clusters/Phase 2"
 
-TAG_CLUSTER_FILES = {
-    ("Only_Rules", "All"):  os.path.join(TAGS_CLUSTER_DIR, "Clusters_Tags_Only_Rules_All.csv"),
-    ("Only_Rules", "Min2"): os.path.join(TAGS_CLUSTER_DIR, "Clusters_Tags_Only_Rules_Min2.csv"),
-    ("All_Guidelines", "All"):  os.path.join(TAGS_CLUSTER_DIR, "Clusters_Tags_All_Guidelines_All.csv"),
-    ("All_Guidelines", "Min2"): os.path.join(TAGS_CLUSTER_DIR, "Clusters_Tags_All_Guidelines_Min2.csv"),
+P1_CLUSTER_FILES = {
+    ("Only_Rules", "All"):  os.path.join(P1_CLUSTER_DIR, "Clusters_P1_Only_Rules_All.csv"),
+    ("Only_Rules", "Min2"): os.path.join(P1_CLUSTER_DIR, "Clusters_P1_Only_Rules_Min2.csv"),
+    ("All_Guidelines", "All"):  os.path.join(P1_CLUSTER_DIR, "Clusters_P1_All_Guidelines_All.csv"),
+    ("All_Guidelines", "Min2"): os.path.join(P1_CLUSTER_DIR, "Clusters_P1_All_Guidelines_Min2.csv"),
 }
 
-KEYWORD_CLUSTER_FILES = {
-    ("Only_Rules", "All"):  os.path.join(KEYWORDS_CLUSTER_DIR, "Clusters_Keywords_Only_Rules_All.csv"),
-    ("Only_Rules", "Min2"): os.path.join(KEYWORDS_CLUSTER_DIR, "Clusters_Keywords_Only_Rules_Min2.csv"),
-    ("All_Guidelines", "All"):  os.path.join(KEYWORDS_CLUSTER_DIR, "Clusters_Keywords_All_Guidelines_All.csv"),
-    ("All_Guidelines", "Min2"): os.path.join(KEYWORDS_CLUSTER_DIR, "Clusters_Keywords_All_Guidelines_Min2.csv"),
+P2_CLUSTER_FILES = {
+    ("Only_Rules", "All"):  os.path.join(P2_CLUSTER_DIR, "Clusters_P2_Only_Rules_All.csv"),
+    ("Only_Rules", "Min2"): os.path.join(P2_CLUSTER_DIR, "Clusters_P2_Only_Rules_Min2.csv"),
+    ("All_Guidelines", "All"):  os.path.join(P2_CLUSTER_DIR, "Clusters_P2_All_Guidelines_All.csv"),
+    ("All_Guidelines", "Min2"): os.path.join(P2_CLUSTER_DIR, "Clusters_P2_All_Guidelines_Min2.csv"),
 }
 
 # Output base dirs – 4 files for tags, 4 for keywords
-OUTPUT_TAGS_DIR     = "Output/Correlation_Results/Tags"
-OUTPUT_KEYWORDS_DIR = "Output/Correlation_Results/Keywords"
-os.makedirs(OUTPUT_TAGS_DIR, exist_ok=True)
-os.makedirs(OUTPUT_KEYWORDS_DIR, exist_ok=True)
+OUTPUT_P1_DIR     = "Output/Correlation_Results/Phase 1"
+OUTPUT_P2_DIR = "Output/Correlation_Results/Phase 2"
+os.makedirs(OUTPUT_P1_DIR, exist_ok=True)
+os.makedirs(OUTPUT_P2_DIR, exist_ok=True)
 
 # Meta variable names (must match columns in METAVARS_FILE)
 BINARY_METAS   = ["Detectable", "Repairable", "Tools listed", "Program semantics needed"]
@@ -54,7 +54,7 @@ def phi_correlation(x, y):
     """
     Compute phi coefficient and p-value via chi-square test
     for two binary vectors x, y (0/1).
-    """
+    """ 
     x = np.asarray(x)
     y = np.asarray(y)
 
@@ -210,22 +210,39 @@ def compute_correlations_for_matrix(
 
 
 # --------------------------------------------------
-# RUN ONE COMBINATION FOR TAGS AND WRITE ITS OWN FILE
+# GENERIC RUNNER FOR TAGS / KEYWORDS
 # --------------------------------------------------
-def run_tags_for(scope, cluster_set, meta_all):
+def run_descriptor_for(kind, scope, cluster_set, meta_all):
     """
+    kind: 'Tags' or 'Keywords'
     scope: 'Only_Rules' or 'All_Guidelines'
     cluster_set: 'All' or 'Min2'
     meta_all: metavariables dataframe
     """
-    print(f"\n=== TAGS — {scope} / {cluster_set} ===")
+    print(f"\n=== {kind.upper()} — {scope} / {cluster_set} ===")
 
-    if scope == "Only_Rules":
-        descriptor_file = TAGS_ONLY_RULES_FILE
-    else:
-        descriptor_file = TAGS_ALL_GUIDELINES_FILE
+    # --- Resolve paths and labels based on kind + scope ---
+    if kind == "P1":
+        if scope == "Only_Rules":
+            descriptor_file = P1_TAGS_ONLY_RULES_FILE
+        else:
+            descriptor_file = P1_TAGS_ALL_GUIDELINES_FILE
 
-    cluster_file = TAG_CLUSTER_FILES[(scope, cluster_set)]
+        cluster_file = P1_CLUSTER_FILES[(scope, cluster_set)]
+        descriptor_label = "Tag"
+        output_dir = OUTPUT_P1_DIR
+        out_prefix = "Correlation_Results_P1"
+
+    else:  # kind == "P2"
+        if scope == "Only_Rules":
+            descriptor_file = P2_TAGS_ONLY_RULES_FILE
+        else:
+            descriptor_file = P2_TAGS_ALL_GUIDELINES_FILE
+
+        cluster_file = P2_CLUSTER_FILES[(scope, cluster_set)]
+        descriptor_label = "Tag"
+        output_dir = OUTPUT_P2_DIR
+        out_prefix = "Correlation_Results_P2"
 
     # --- Merge descriptors with metavariables ---
     df_merged, rule_col = merge_descriptors_with_meta(descriptor_file, meta_all)
@@ -251,26 +268,26 @@ def run_tags_for(scope, cluster_set, meta_all):
         spearman_meta_vars = []
 
     # Containers for this combination
-    tag_phi_all = []
-    tag_spear_all = []
+    desc_phi_all = []
+    desc_spear_all = []
     cluster_phi_all = []
     cluster_spear_all = []
 
-    # --- Tag-level correlations ---
+    # --- Descriptor-level correlations (tags or keywords) ---
     phi_rows, spear_rows = compute_correlations_for_matrix(
         df=df_merged,
         binary_predictors=list(desc_cols),
         binary_meta_vars=binary_meta_vars,
         spearman_meta_vars=spearman_meta_vars,
-        label_predictor_type="Tag",
+        label_predictor_type=descriptor_label,
         scope=scope,
         cluster_set=cluster_set,
     )
-    tag_phi_all.extend(phi_rows)
-    tag_spear_all.extend(spear_rows)
+    desc_phi_all.extend(phi_rows)
+    desc_spear_all.extend(spear_rows)
 
     # --- Cluster-level correlations ---
-    cluster_map = load_cluster_map(cluster_file, descriptor_column_name="Tag")
+    cluster_map = load_cluster_map(cluster_file, descriptor_column_name=descriptor_label)
     df_clusters_binary = build_cluster_binary_matrix(df_merged, desc_cols, cluster_map)
     df_cluster = pd.concat([df_clusters_binary, df_merged], axis=1)
 
@@ -287,139 +304,19 @@ def run_tags_for(scope, cluster_set, meta_all):
     cluster_spear_all.extend(spear_rows_c)
 
     # --- Build DataFrames and save to THIS combo's file ---
-    df_tag_phi      = pd.DataFrame(tag_phi_all)
-    df_tag_spear    = pd.DataFrame(tag_spear_all)
-    df_cluster_phi  = pd.DataFrame(cluster_phi_all)
-    df_cluster_spear= pd.DataFrame(cluster_spear_all)
+    df_desc_phi       = pd.DataFrame(desc_phi_all)
+    df_desc_spear     = pd.DataFrame(desc_spear_all)
+    df_cluster_phi    = pd.DataFrame(cluster_phi_all)
+    df_cluster_spear  = pd.DataFrame(cluster_spear_all)
 
-    if not df_tag_phi.empty:
-        df_tag_phi.sort_values(
+    if not df_desc_phi.empty:
+        df_desc_phi.sort_values(
             ["Outcome", "Correlation"],
             ascending=[True, False],
             inplace=True,
         )
-    if not df_tag_spear.empty:
-        df_tag_spear.sort_values(
-            ["Outcome", "Correlation"],
-            ascending=[True, False],
-            inplace=True,
-        )
-    if not df_cluster_phi.empty:
-        df_cluster_phi.sort_values(
-            ["Outcome", "Correlation"],
-            ascending=[True, False],
-            inplace=True,
-        )
-    if not df_cluster_spear.empty:
-        df_cluster_spear.sort_values(
-            ["Outcome", "Correlation"],
-            ascending=[True, False],
-            inplace=True,
-        )
-
-    out_name = f"Correlation_Results_Tags_{scope}_{cluster_set}.xlsx"
-    out_path = os.path.join(OUTPUT_TAGS_DIR, out_name)
-
-    with pd.ExcelWriter(out_path) as writer:
-        df_tag_phi.to_excel(writer,      sheet_name="Tag_Phi",         index=False)
-        df_tag_spear.to_excel(writer,    sheet_name="Tag_Spearman",    index=False)
-        df_cluster_phi.to_excel(writer,  sheet_name="Cluster_Phi",     index=False)
-        df_cluster_spear.to_excel(writer,sheet_name="Cluster_Spearman",index=False)
-
-    print(f"✅ Saved tag correlation results for {scope} / {cluster_set} → {out_path}")
-
-
-# --------------------------------------------------
-# RUN ONE COMBINATION FOR KEYWORDS AND WRITE ITS OWN FILE
-# --------------------------------------------------
-def run_keywords_for(scope, cluster_set, meta_all):
-    """
-    scope: 'Only_Rules' or 'All_Guidelines'
-    cluster_set: 'All' or 'Min2'
-    meta_all: metavariables dataframe
-    """
-    print(f"\n=== KEYWORDS — {scope} / {cluster_set} ===")
-
-    if scope == "Only_Rules":
-        descriptor_file = KEYWORDS_ONLY_RULES_FILE
-    else:
-        descriptor_file = KEYWORDS_ALL_GUIDELINES_FILE
-
-    cluster_file = KEYWORD_CLUSTER_FILES[(scope, cluster_set)]
-
-    # --- Merge descriptors with metavariables ---
-    df_merged, rule_col = merge_descriptors_with_meta(descriptor_file, meta_all)
-
-    # Keyword columns = all after rule_col, before meta columns
-    n_meta_cols = meta_all.shape[1] - 1  # exclude rule column
-    n_total_cols = df_merged.shape[1]
-    n_desc_cols = n_total_cols - 1 - n_meta_cols
-    kw_cols = df_merged.columns[1 : 1 + n_desc_cols]
-
-    # Ensure 0/1
-    df_merged[kw_cols] = df_merged[kw_cols].apply(
-        pd.to_numeric, errors="coerce"
-    ).fillna(0).astype(int)
-
-    # Decide which meta variables to use
-    if scope == "Only_Rules":
-        binary_meta_vars = [m for m in BINARY_METAS   if m in df_merged.columns]
-        spearman_meta_vars = [m for m in SPEARMAN_METAS if m in df_merged.columns]
-    else:
-        # All_Guidelines: only Tools listed + Program semantics needed, phi only
-        binary_meta_vars = [m for m in ["Tools listed", "Program semantics needed"] if m in df_merged.columns]
-        spearman_meta_vars = []
-
-    # Containers for this combination
-    kw_phi_all = []
-    kw_spear_all = []
-    cluster_phi_all = []
-    cluster_spear_all = []
-
-    # --- Keyword-level correlations ---
-    phi_rows, spear_rows = compute_correlations_for_matrix(
-        df=df_merged,
-        binary_predictors=list(kw_cols),
-        binary_meta_vars=binary_meta_vars,
-        spearman_meta_vars=spearman_meta_vars,
-        label_predictor_type="Keyword",
-        scope=scope,
-        cluster_set=cluster_set,
-    )
-    kw_phi_all.extend(phi_rows)
-    kw_spear_all.extend(spear_rows)
-
-    # --- Cluster-level correlations ---
-    cluster_map = load_cluster_map(cluster_file, descriptor_column_name="Keyword")
-    df_clusters_binary = build_cluster_binary_matrix(df_merged, kw_cols, cluster_map)
-    df_cluster = pd.concat([df_clusters_binary, df_merged], axis=1)
-
-    phi_rows_c, spear_rows_c = compute_correlations_for_matrix(
-        df=df_cluster,
-        binary_predictors=list(df_clusters_binary.columns),
-        binary_meta_vars=binary_meta_vars,
-        spearman_meta_vars=spearman_meta_vars,
-        label_predictor_type="Cluster",
-        scope=scope,
-        cluster_set=cluster_set,
-    )
-    cluster_phi_all.extend(phi_rows_c)
-    cluster_spear_all.extend(spear_rows_c)
-
-    # --- Build DataFrames and save to THIS combo's file ---
-    df_kw_phi       = pd.DataFrame(kw_phi_all)
-    df_kw_spear     = pd.DataFrame(kw_spear_all)
-    df_cluster_phi  = pd.DataFrame(cluster_phi_all)
-    df_cluster_spear= pd.DataFrame(cluster_spear_all)
-
-    if not df_kw_phi.empty:
-        df_kw_phi.sort_values(
-            ["Outcome", "Correlation"],
-            ascending=[True, False],
-            inplace=True,
-        )
-    if not df_kw_spear.empty:
-        df_kw_spear.sort_values(
+    if not df_desc_spear.empty:
+        df_desc_spear.sort_values(
             ["Outcome", "Correlation"],
             ascending=[True, False],
             inplace=True,
@@ -437,36 +334,46 @@ def run_keywords_for(scope, cluster_set, meta_all):
             inplace=True,
         )
 
-    out_name = f"Correlation_Results_Keywords_{scope}_{cluster_set}.xlsx"
-    out_path = os.path.join(OUTPUT_KEYWORDS_DIR, out_name)
+    out_name = f"{out_prefix}_{scope}_{cluster_set}.xlsx"
+    out_path = os.path.join(output_dir, out_name)
 
     with pd.ExcelWriter(out_path) as writer:
-        df_kw_phi.to_excel(writer,       sheet_name="Keyword_Phi",      index=False)
-        df_kw_spear.to_excel(writer,     sheet_name="Keyword_Spearman", index=False)
-        df_cluster_phi.to_excel(writer,  sheet_name="Cluster_Phi",      index=False)
-        df_cluster_spear.to_excel(writer,sheet_name="Cluster_Spearman", index=False)
+        # Sheet names depend on kind
+        if kind == "P1":
+            desc_phi_sheet   = "Phase_1_Phi"
+            desc_spear_sheet = "Phase_1_Spearman"
+        else:
+            desc_phi_sheet   = "Phase_2_Phi"
+            desc_spear_sheet = "Phase_2_Spearman"
+        df_desc_phi.to_excel(writer,      sheet_name=desc_phi_sheet,      index=False)
+        df_desc_spear.to_excel(writer,    sheet_name=desc_spear_sheet,    index=False)
+        df_cluster_phi.to_excel(writer,   sheet_name="Cluster_Phi",       index=False)
+        df_cluster_spear.to_excel(writer, sheet_name="Cluster_Spearman",  index=False)
 
-    print(f"✅ Saved keyword correlation results for {scope} / {cluster_set} → {out_path}")
+    print(f"✅ Saved {kind.lower()} correlation results for {scope} / {cluster_set} → {out_path}")
 
 
 # --------------------------------------------------
 # MAIN
 # --------------------------------------------------
 if __name__ == "__main__":
-    print("=== Phi & Spearman correlation analysis for TAGS & KEYWORDS ===")
+    print("=== Phi & Spearman correlation analysis")
 
     meta_all = load_metavars()
 
-    # 4 combinations for Tags
-    run_tags_for("Only_Rules",    "All",  meta_all)
-    run_tags_for("Only_Rules",    "Min2", meta_all)
-    run_tags_for("All_Guidelines","All",  meta_all)
-    run_tags_for("All_Guidelines","Min2", meta_all)
+    combos = [
+        ("Only_Rules",    "All"),
+        ("Only_Rules",    "Min2"),
+        ("All_Guidelines","All"),
+        ("All_Guidelines","Min2"),
+    ]
 
-    # 4 combinations for Keywords
-    run_keywords_for("Only_Rules",    "All",  meta_all)
-    run_keywords_for("Only_Rules",    "Min2", meta_all)
-    run_keywords_for("All_Guidelines","All",  meta_all)
-    run_keywords_for("All_Guidelines","Min2", meta_all)
+    # 4 combinations for P1     
+    for scope, cluster_set in combos:
+        run_descriptor_for("P1", scope, cluster_set, meta_all)
 
-    print("\n✅ All tag & keyword correlation runs completed.")
+    # 4 combinations for P2
+    for scope, cluster_set in combos:
+        run_descriptor_for("P2", scope, cluster_set, meta_all)
+
+    print("\n✅ All P1 & P2 correlation runs completed.")

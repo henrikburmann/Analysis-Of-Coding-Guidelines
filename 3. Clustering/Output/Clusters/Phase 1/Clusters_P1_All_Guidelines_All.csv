@@ -1,0 +1,156 @@
+Tag,Cluster
+Files,0
+Validation,0
+Input,0
+Logging,0
+Readable code,0
+Sanitization ,0
+Untrusted code,0
+Injection,0
+Authorization,0
+Sealing,0
+Signing,0
+Sensitive Code Elements,0
+Sensitive information,0
+Permissions,0
+Privilige,0
+Client,0
+Singelton,0
+Information leak,0
+Dead code,0
+Servlet,0
+File paths & names,0
+Arguments,0
+Untrusted input,0
+Data transmission,0
+Ambiguouity,1
+Subscopes,1
+Naming,1
+Compile time,1
+Assertions,1
+Parameters,1
+Runtime,1
+Identifiers,1
+Variable Arity Methods,1
+Overloading,1
+Garbage collection,2
+Modifiability,2
+Data structures,2
+Memory,2
+Serialization,2
+Iteration,2
+Collection & array,2
+Looping statements,2
+Containters,2
+Memory leaks,2
+Seeding,3
+Encryption,3
+Algorithms,3
+Random numbers,3
+Code deployment,4
+JVM,4
+Blocking,4
+Streams,4
+Compiler,4
+Special Characters,4
+Characters,4
+Buffers,4
+Output,4
+Charset,4
+Method Dependencies,4
+Across platforms,4
+Data loading,4
+Read/write,4
+Termination,4
+Environment variables,4
+Encoding,4
+Bytes,4
+Strings,4
+Wrappers,5
+APIs,5
+Native methods,5
+Security manager,5
+Method Invokation,5
+Startup / Loading of code,5
+Logicallity,6
+Completeness,6
+Synchronization ,7
+Concurrency,7
+Visibility,7
+Annotation,7
+Primitive variables,7
+Deprecated,7
+Locking,7
+Threads,7
+Volatile,7
+Atomicity,7
+Thread pools,7
+Documentation,7
+Traffic,7
+Shared artifacts,7
+Scope,7
+Numbers,8
+References,8
+Order of operation,8
+Comparrision,8
+Types,8
+Contract-Dependent Implementation,8
+Integers,8
+Floating points,8
+Computation,8
+Normalization,8
+Overflow,8
+Equality,8
+Operations,8
+Nullpointer,8
+Objects,8
+Shift operations,8
+Operators,8
+Precision,8
+Assignments,8
+Expressions,8
+Boxed primitives,8
+Arithmetic operations,8
+Logical operators,8
+Conversion & construction,8
+Conditional expressions,8
+Bitwise operators,8
+Finality,9
+Invariants,9
+Constants,9
+Extensibility,9
+Overridability,9
+Hiding,9
+Inheritance,9
+Dependencies,9
+Methods,9
+Initialization,9
+Classes,9
+Modifiers,9
+Mutability,9
+Encapsulation,9
+Cyclic,9
+Subclasses & nested class,9
+Defensive copying,9
+Cloning & copying,9
+Class members,9
+Accessibility,9
+Relationships,9
+Declaration,9
+Enums,10
+Ordinals,10
+Pointer,11
+Overwriting,11
+Interface,11
+Exceptional conditions,12
+Exceptions,12
+Checked exceptions,12
+Unchecked exceptions,12
+Checking,12
+Recovery,12
+Object state,12
+Error handling,12
+Communication,12
+Returned value,12
+Assumptions,12
+Try-catch,12
