@@ -65,13 +65,14 @@ def plot_top_descr(input_path, output_dir, label):
     plt.figure(figsize=(NUM_TOP_DESCRIPTORS, 6))
     top_10.sort_values().plot(
         kind="barh",
-        color="steelblue",
+        color="darkgreen",
         edgecolor="black"
     )
 
     plt.xlabel("Number of occurrences")
-    plt.ylabel("Tag")
-    plt.title(f"Top {NUM_TOP_DESCRIPTORS} most tags\n({label.replace('_', ' ')})")
+    plt.ylabel("Feature Descriptor")
+    #To add title back uncomment the next line
+    # plt.title(f"Top {NUM_TOP_DESCRIPTORS} most tags\n({label.replace('_', ' ')})")
     plt.tight_layout()
 
     out_path = os.path.join(

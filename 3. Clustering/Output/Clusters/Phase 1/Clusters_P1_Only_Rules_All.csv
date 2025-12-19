@@ -1,135 +1,135 @@
-Tag,Cluster
+Phase 1,Cluster
 Files,0
-Memory leaks,0
-Memory,0
+Types,0
+Modifiability,0
+Floating points,0
 Garbage collection,0
+Numbers,0
+Memory,0
+Memory leaks,0
+Looping statements,0
+Parameters,0
+Checking,0
 Serialization,0
-Annotation,0
-Deprecated,0
-JVM,0
-Termination,0
-Environment variables,0
-Naming,1
+Iteration,0
+Precision,0
+Conversion & construction,0
+Conditional expressions,0
+Collection & array,0
+Data structures,0
+Computation,0
+Integers,0
 Identifiers,1
-Information leak,2
-Arguments,2
-Data structures,2
-Modifiability,2
-File paths & names,2
-Encoding,2
-Validation,2
-Across platforms,2
-Singelton,2
-Input,2
-Logging,2
-Sanitization ,2
-Client,2
-Untrusted input,2
-Method Dependencies,2
-Injection,2
-Streams,2
-Output,2
-Charset,2
-Assertions,2
-Normalization,2
-Servlet,2
-Special Characters,2
-Characters,2
-Bytes,2
-Buffers,2
-Code deployment,2
-Read/write,2
-Collection & array,2
-Parameters,2
-Blocking,2
-Strings,2
-Runtime,2
-Algorithms,3
-Random numbers,3
-Data transmission,3
-Sensitive information,3
-Sealing,3
-Permissions,3
-Sensitive Code Elements,3
-Seeding,3
-Privilige,3
-Encryption,3
-Signing,3
+Naming,1
+Sensitive Code Elements,2
+Sensitive information,2
+Signing,2
+Sealing,2
+Permissions,2
+Privilige,2
+Encryption,2
+Algorithms,2
+Seeding,2
+Data transmission,2
+Random numbers,2
+Overflow,3
+Bitwise operators,3
+Logical operators,3
+Readable code,3
+Arithmetic operations,3
+Operators,3
+Operations,3
+Shift operations,3
 APIs,4
+Wrappers,4
+Method Invokation,4
 Native methods,4
 Security manager,4
-Wrappers,4
-Startup / Loading of code,4
 Data loading,4
-Method Invokation,4
-Arithmetic operations,5
-Logical operators,5
-Precision,5
-Bitwise operators,5
-Conditional expressions,5
-Conversion & construction,5
-Checking,5
-Computation,5
-Iteration,5
-Operators,5
-Numbers,5
-Floating points,5
-Integers,5
-Operations,5
-Overflow,5
-Types,5
-Readable code,5
-Shift operations,5
-Looping statements,5
-Visibility,6
-Traffic,6
-Shared artifacts,6
-Atomicity,6
-Volatile,6
-Primitive variables,6
-Concurrency,6
-Synchronization ,6
-Thread pools,6
-Threads,6
-Locking,6
-References,7
-Mutability,7
-Untrusted code,7
-Comparrision,7
-Hiding,7
-Overridability,7
-Order of operation,7
-Finality,7
-Accessibility,7
-Class members,7
-Methods,7
-Classes,7
-Subclasses & nested class,7
-Inheritance,7
-Boxed primitives,7
-Declaration,7
-Nullpointer,7
-Cloning & copying,7
-Defensive copying,7
-Expressions,7
-Objects,7
-Contract-Dependent Implementation,7
-Equality,7
-Encapsulation,7
-Invariants,8
-Exceptional conditions,8
-Object state,8
-Checked exceptions,8
-Unchecked exceptions,8
-Recovery,8
-Try-catch,8
-Returned value,8
-Communication,8
-Error handling,8
-Exceptions,8
-Initialization,9
-Dependencies,9
-Overwriting,9
-Pointer,9
-Cyclic,9
-Interface,9
+Startup / Loading of code,4
+Volatile,5
+Synchronization ,5
+Concurrency,5
+Atomicity,5
+Primitive variables,5
+Traffic,5
+Threads,5
+Shared artifacts,5
+Visibility,5
+Locking,5
+Thread pools,5
+Defensive copying,6
+References,6
+Order of operation,6
+Comparrision,6
+Equality,6
+Contract-Dependent Implementation,6
+Mutability,6
+Expressions,6
+Cloning & copying,6
+Untrusted code,6
+Subclasses & nested class,6
+Objects,6
+Boxed primitives,6
+Classes,6
+Methods,6
+Class members,6
+Accessibility,6
+Declaration,6
+Inheritance,6
+Overridability,6
+Nullpointer,6
+Finality,6
+Hiding,6
+Encapsulation,6
+Checked exceptions,7
+Unchecked exceptions,7
+Recovery,7
+Exceptions,7
+Object state,7
+Try-catch,7
+Invariants,7
+Error handling,7
+Returned value,7
+Communication,7
+Exceptional conditions,7
+Interface,8
+Pointer,8
+Dependencies,8
+Overwriting,8
+Cyclic,8
+Initialization,8
+Characters,9
+Charset,9
+Method Dependencies,9
+Buffers,9
+Special Characters,9
+Runtime,9
+Servlet,9
+Across platforms,9
+Termination,9
+Code deployment,9
+Information leak,9
+Blocking,9
+Deprecated,9
+Strings,9
+Assertions,9
+Injection,9
+JVM,9
+Untrusted input,9
+Sanitization ,9
+Logging,9
+Input,9
+Output,9
+Bytes,9
+Validation,9
+Annotation,9
+File paths & names,9
+Read/write,9
+Arguments,9
+Streams,9
+Client,9
+Singelton,9
+Normalization,9
+Encoding,9
+Environment variables,9

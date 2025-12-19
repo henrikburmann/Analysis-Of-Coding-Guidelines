@@ -377,12 +377,12 @@ def load_cluster_assignments(kind: str, scope: str, cluster_set: str) -> pd.Data
         cluster_dir = P1_CLUSTER_DIR
         fname = f"Clusters_P1_{scope}_{cluster_set}.csv"
         print("P1: " + fname)
-        entity_col = "Tag"
+        entity_col = "Phase 1"
     else:
         cluster_dir = P2_CLUSTER_DIR
         fname = f"Clusters_P2_{scope}_{cluster_set}.csv"
         print("P2: " + fname)
-        entity_col = "Tag"
+        entity_col = "Phase 2"
 
     path = os.path.join(cluster_dir, fname)
     if not os.path.isfile(path):
@@ -414,17 +414,21 @@ def generate_heatmaps_for_file(excel_path: str, kind: str):
 
     # Decide entity labels and sheet names
     if kind == "P1":
-        entity_col_tags = "Tag"
+        entity_col_tags = "Phase 1"
         phi_sheet = "Phase_1_Phi"
         spear_sheet = "Phase_1_Spearman"
-        entity_title_base = "Correlation - Metavariables and Feature Descriptors - Phase 1"
-        cluster_title_base = "Correlation - Metavariables and Clusters - Phase 1"
+        # entity_title_base = "Correlation results - Phase 1"
+        # cluster_title_base = "Correlation results - Phase 1"
+        entity_title_base = "Phase 1"
+        cluster_title_base = "Phase 1"
     else:
-        entity_col_tags = "Tag"
+        entity_col_tags = "Phase 2"
         phi_sheet = "Phase_2_Phi"
         spear_sheet = "Phase_2_Spearman"
-        entity_title_base = "Correlation - Metavariables and Feature Descriptors - Phase 2"
-        cluster_title_base = "Correlation - Metavariables and Clusters - Phase 2"
+        # entity_title_base = "Correlation results - Phase 2"
+        # cluster_title_base = "Correlation results - Phase 2"
+        entity_title_base = "Phase 2"
+        cluster_title_base = "Phase 2"
 
     # ----------------- ENTITY-LEVEL (Descriptors), PER CLUSTER -----------------
 
@@ -461,6 +465,14 @@ def generate_heatmaps_for_file(excel_path: str, kind: str):
         if df_clusters is not None:
             cluster_groups = df_clusters.groupby("Cluster")[cluster_entity_col].apply(list).to_dict()
 
+            # Decide suffix from scope
+            if scope == "All_Guidelines":
+                suffix = "a"
+            elif scope == "Only_Rules":
+                suffix = "b"
+            else:
+                suffix = ""
+
             for cluster_id, entities in cluster_groups.items():
                 df_cluster_entities = df_entity_merged[
                     df_entity_merged[entity_col_tags].isin(entities)
@@ -470,13 +482,15 @@ def generate_heatmaps_for_file(excel_path: str, kind: str):
                     print(f"⚠️ No correlation rows for {kind} in Cluster {cluster_id} for {base_name}. Skipping.")
                     continue
 
+                # Apply label with suffix (e.g. 7a / 7b)
+                cluster_label = f"{cluster_id}{suffix}"
+
                 cluster_file = os.path.join(
                     out_dir,
-                    f"{base_name}_{kind}_Cluster_{cluster_id}_Heatmap.png"
+                    f"{base_name}_{kind}_Cluster_{cluster_label}_Heatmap.png"
                 )
 
-                # Title includes cluster id
-                entity_title = f"{entity_title_base} - Cluster {cluster_id}"
+                entity_title = f"{entity_title_base} - Cluster {cluster_label}"
 
                 plot_entity_heatmap_for_cluster(
                     df_corr=df_cluster_entities,
@@ -516,7 +530,17 @@ def generate_heatmaps_for_file(excel_path: str, kind: str):
         df_cluster_merged = pd.concat(df_cluster_all, ignore_index=True)
         out_path_cluster = os.path.join(out_dir, f"{base_name}_Clusters_Merged_Heatmap.png")
 
-        # Title with overview suffix
+        # Decide suffix from scope (same logic as above)
+        if scope == "All_Guidelines":
+            suffix = "a"
+        elif scope == "Only_Rules":
+            suffix = "b"
+        else:
+            suffix = ""
+
+        # Relabel clusters: 1 -> "1a" / "1b"
+        df_cluster_merged["Cluster"] = df_cluster_merged["Cluster"].astype(str) + suffix
+
         cluster_title = f"{cluster_title_base} - Cluster Overview"
 
         plot_cluster_heatmap(
@@ -526,6 +550,7 @@ def generate_heatmaps_for_file(excel_path: str, kind: str):
             title=cluster_title,
             out_path=out_path_cluster,
         )
+
     else:
         print(f"⚠️ No cluster-level correlation data found for {excel_path}")
 

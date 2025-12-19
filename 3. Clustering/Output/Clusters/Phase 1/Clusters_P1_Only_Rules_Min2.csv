@@ -1,103 +1,103 @@
-Tag,Cluster
-JVM,0
-Output,0
-Code deployment,0
-Normalization,0
-Streams,0
-Strings,0
+Phase 1,Cluster
+Declaration,0
+Dependencies,0
+Initialization,0
+Encapsulation,0
+Finality,0
+Untrusted code,0
+Accessibility,0
+Class members,0
 Deprecated,0
-Bytes,0
-Across platforms,0
-Read/write,0
-Buffers,0
-Method Dependencies,0
-Blocking,0
-Characters,0
-Termination,0
-Encoding,0
-Charset,0
+Overridability,0
+Inheritance,0
+Cloning & copying,0
+References,0
+Methods,0
+Defensive copying,0
+Mutability,0
+Classes,0
+Subclasses & nested class,0
+Interface,0
 Validation,1
-Client,1
-Singelton,1
-Runtime,1
-Untrusted input,1
-Sanitization ,1
-Logging,1
-Input,1
-Servlet,1
-Assertions,1
 Information leak,1
-Injection,1
 Arguments,1
-Inheritance,2
-Finality,2
-Defensive copying,2
-Overridability,2
-Untrusted code,2
-Contract-Dependent Implementation,2
-Mutability,2
-Dependencies,2
-Expressions,2
-Initialization,2
-Interface,2
-Cloning & copying,2
-References,2
-Accessibility,2
-Comparrision,2
-Class members,2
-Declaration,2
-Encapsulation,2
-Equality,2
-Subclasses & nested class,2
-Classes,2
-Methods,2
-Signing,3
-Sealing,3
-Sensitive Code Elements,3
-Sensitive information,3
-Serialization,3
-Privilige,3
-Encryption,3
-Permissions,3
-Modifiability,4
-Garbage collection,4
-Memory,4
-Memory leaks,4
+Injection,1
+Logging,1
+Untrusted input,1
+Assertions,1
+Runtime,1
+Servlet,1
+Singelton,1
+Client,1
+Input,1
+Sanitization ,1
+Output,2
+Code deployment,2
+Streams,2
+Read/write,2
+Encoding,2
+Blocking,2
+Method Dependencies,2
+Buffers,2
+Characters,2
+Normalization,2
+Charset,2
+Strings,2
+Across platforms,2
+Bytes,2
+Wrappers,3
+Native methods,3
+Method Invokation,3
+Startup / Loading of code,3
+Security manager,3
+Operations,4
 Looping statements,4
-Iteration,4
-Collection & array,4
+Comparrision,4
+Equality,4
+Contract-Dependent Implementation,4
 Data structures,4
+Collection & array,4
 Checking,4
-Files,4
-Floating points,4
 Precision,4
 Conversion & construction,4
 Arithmetic operations,4
-File paths & names,4
-Integers,4
+Expressions,4
+Modifiability,4
+Iteration,4
 Types,4
 Operators,4
-Operations,4
-Method Invokation,5
-Startup / Loading of code,5
-Native methods,5
-Security manager,5
-Wrappers,5
+Floating points,4
+Integers,4
+Memory leaks,5
+Garbage collection,5
+Memory,5
+Privilige,5
+Encryption,5
+Permissions,5
+Files,5
+Sensitive Code Elements,5
+Termination,5
+Sensitive information,5
+File paths & names,5
+Sealing,5
+JVM,5
+Serialization,5
+Signing,5
+Atomicity,6
 Locking,6
 Threads,6
 Thread pools,6
-Concurrency,6
-Synchronization ,6
-Atomicity,6
 Objects,6
-Visibility,6
 Shared artifacts,6
-Communication,7
+Visibility,6
+Synchronization ,6
+Concurrency,6
 Unchecked exceptions,7
+Exceptional conditions,7
+Invariants,7
+Try-catch,7
+Returned value,7
+Communication,7
+Error handling,7
 Checked exceptions,7
 Exceptions,7
-Exceptional conditions,7
-Returned value,7
-Invariants,7
-Error handling,7
-Try-catch,7

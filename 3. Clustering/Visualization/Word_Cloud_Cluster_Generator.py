@@ -51,7 +51,7 @@ P2_CLUSTER_FILES = {
 # Visualization settings
 BACKGROUND_COLOR = "white"
 COLOR_MAP = "viridis"
-MAX_WORDS = 150
+MAX_WORDS = 300
 FIGSIZE_SINGLE = (10, 6)
 FIGSIZE_COMBINED = (18, 10)
 
@@ -90,12 +90,12 @@ def generate_cluster_wordclouds(cluster_file, freq_dict, word_type, scope, freq_
     print(f"   Cluster file: {cluster_file}")
     df_clusters = pd.read_csv(cluster_file, sep=None, engine="python")
 
-    if "Tag" in df_clusters.columns:
-        word_col = "Tag"
-    elif "Keyword" in df_clusters.columns:
-        word_col = "Keyword"
+    if "Phase 1" in df_clusters.columns:
+        word_col = "Phase 1"
+    elif "Phase 2" in df_clusters.columns:
+        word_col = "Phase 2"
     else:
-        raise ValueError("Could not find 'Tag' or 'Keyword' column in cluster file.")
+        raise ValueError("Could not find 'Phase 1' or 'Phase 2' column in cluster file.")
 
     if "Cluster" not in df_clusters.columns:
         raise ValueError("Cluster column missing from cluster file.")
@@ -110,15 +110,25 @@ def generate_cluster_wordclouds(cluster_file, freq_dict, word_type, scope, freq_
     label = f"{scope}_{freq_label}"
     out_subdir = os.path.join(
         OUTPUT_DIR,
-        word_type.capitalize(),   # "Tag" / "Keyword"
+        word_type.capitalize(),   # "Tag" / "Keyword" (or "Phase 1"/"Phase 2" as you're using)
         label                     # "All_Guidelines_All" etc.
     )
     os.makedirs(out_subdir, exist_ok=True)
 
-    all_wordclouds = []
+    all_wordclouds = []   # will store (cluster_label, wc) pairs
 
     # Individual word clouds per cluster
-    for cluster_id, words in cluster_groups.items():
+    for cluster_id, words in sorted(cluster_groups.items()):
+        # Decide suffix based on scope
+        if scope == "All_Guidelines":
+            suffix = "a"
+        elif scope == "Only_Rules":
+            suffix = "b"
+        else:
+            suffix = ""
+
+        cluster_label = f"{cluster_id}{suffix}"
+
         # Map each word to its global frequency (default 1 if missing)
         cluster_freq = {w: freq_dict.get(str(w), 1) for w in words}
 
@@ -129,38 +139,41 @@ def generate_cluster_wordclouds(cluster_file, freq_dict, word_type, scope, freq_
             colormap=COLOR_MAP,
             max_words=MAX_WORDS,
             prefer_horizontal=0.9,
+            max_font_size=220,
             collocations=False,
         ).generate_from_frequencies(cluster_freq)
 
+        # ---- single-cluster figure ----
         plt.figure(figsize=FIGSIZE_SINGLE)
         plt.imshow(wc, interpolation="bilinear")
         plt.axis("off")
         plt.title(
-            f"{word_type.capitalize()} — Cluster {cluster_id} — {len(cluster_freq)} words — {scope.replace('_', ' ')}",
+            f"{word_type.capitalize()} — Cluster {cluster_label} — {len(cluster_freq)} words — {scope.replace('_', ' ')}",
             fontsize=16,
         )
         plt.tight_layout()
 
         cluster_path = os.path.join(
             out_subdir,
-            f"{word_type.capitalize()}_Cluster_{cluster_id}_Weighted.png",
+            f"{word_type.capitalize()}_Cluster_{cluster_label}_Weighted.png",
         )
         plt.savefig(cluster_path, dpi=300)
         plt.close()
-        print(f"✅ Saved {word_type} cluster {cluster_id} word cloud → {cluster_path}")
+        print(f"✅ Saved {word_type} cluster {cluster_label} word cloud → {cluster_path}")
 
-        all_wordclouds.append((cluster_id, wc))
+        # Store label + wordcloud for the combined plot
+        all_wordclouds.append((cluster_label, wc))
 
-    # Combined image with all clusters
+    # ---- combined image with all clusters ----
     n_cols = 3
     n_rows = (n_clusters + n_cols - 1) // n_cols
     fig, axes = plt.subplots(n_rows, n_cols, figsize=FIGSIZE_COMBINED)
     axes = axes.flatten()
 
-    for i, (cluster_id, wc) in enumerate(all_wordclouds):
+    for i, (cluster_label, wc) in enumerate(all_wordclouds):
         axes[i].imshow(wc, interpolation="bilinear")
         axes[i].axis("off")
-        axes[i].set_title(f"Cluster {cluster_id}", fontsize=12)
+        axes[i].set_title(f"Cluster {cluster_label}", fontsize=12)
 
     # Hide unused plots
     for j in range(i + 1, len(axes)):
@@ -174,7 +187,6 @@ def generate_cluster_wordclouds(cluster_file, freq_dict, word_type, scope, freq_
     plt.savefig(combined_path, dpi=300)
     plt.close()
     print(f"🎨 Combined {word_type} cluster word clouds saved to '{combined_path}'")
-
 
 # ----------------------------
 # MAIN EXECUTION

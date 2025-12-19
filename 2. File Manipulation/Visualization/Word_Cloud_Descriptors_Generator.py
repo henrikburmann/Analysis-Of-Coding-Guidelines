@@ -57,14 +57,15 @@ def _create_binary_wordcloud(input_file: str, out_dir: str,
         background_color="white",
         colormap=colormap,
         prefer_horizontal=0.9,
-        max_words=200,
+        max_words=500,
         collocations=False,
     ).generate_from_frequencies(freq_dict)
 
     plt.figure(figsize=(14, 8))
     plt.imshow(wc, interpolation="bilinear")
     plt.axis("off")
-    plt.title(title, fontsize=18)
+    #To add title back uncomment the next line
+    # plt.title(title, fontsize=18)
     plt.tight_layout()
 
     out_path = _output_path_for(input_file, out_dir)

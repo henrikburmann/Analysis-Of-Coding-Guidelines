@@ -229,7 +229,7 @@ def run_descriptor_for(kind, scope, cluster_set, meta_all):
             descriptor_file = P1_TAGS_ALL_GUIDELINES_FILE
 
         cluster_file = P1_CLUSTER_FILES[(scope, cluster_set)]
-        descriptor_label = "Tag"
+        descriptor_label = "Phase 1"
         output_dir = OUTPUT_P1_DIR
         out_prefix = "Correlation_Results_P1"
 
@@ -240,7 +240,7 @@ def run_descriptor_for(kind, scope, cluster_set, meta_all):
             descriptor_file = P2_TAGS_ALL_GUIDELINES_FILE
 
         cluster_file = P2_CLUSTER_FILES[(scope, cluster_set)]
-        descriptor_label = "Tag"
+        descriptor_label = "Phase 2"
         output_dir = OUTPUT_P2_DIR
         out_prefix = "Correlation_Results_P2"
 

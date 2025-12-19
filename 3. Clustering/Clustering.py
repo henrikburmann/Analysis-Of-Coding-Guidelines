@@ -23,7 +23,7 @@ P2_CLUSTER_DIR = "Output/Clusters/Phase 2"
 os.makedirs(P2_CLUSTER_DIR, exist_ok=True)
 
 # Global Jaccard threshold
-MIN_JACCARD = 0.00
+MIN_JACCARD = 0.01
 
 
 def cluster_descriptors(input_file: str, min_occ: int, is_rules: bool, kind: str):
