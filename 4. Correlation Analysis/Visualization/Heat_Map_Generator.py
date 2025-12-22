@@ -236,6 +236,9 @@ def plot_entity_heatmap_for_cluster(
     sig_mask = (p_mat < ALPHA) & (~p_mat.isna())
     mat[~sig_mask] = 0.0
 
+    # 4b) Round values to 3 decimals for color mapping
+    mat = mat.round(3)
+
     # 5) Apply fixed Outcome order from metavariables file
     mat = apply_outcome_order(mat)
 
@@ -313,6 +316,9 @@ def plot_cluster_heatmap(
     mat = corr_mat.astype(float).copy()
     sig_mask = (p_mat < ALPHA) & (~p_mat.isna())
     mat[~sig_mask] = 0.0
+
+    # 2b) Round values to 3 decimals for color mapping
+    mat = mat.round(3)
 
     # 3) Apply fixed Outcome order from metavariables file
     mat = apply_outcome_order(mat)
@@ -423,7 +429,7 @@ def generate_heatmaps_for_file(excel_path: str, kind: str):
         cluster_title_base = "Phase 1"
     else:
         entity_col_tags = "Phase 2"
-        phi_sheet = "Phase_2_Phi"
+        phi_sheet = "Phase_2_Phi"   
         spear_sheet = "Phase_2_Spearman"
         # entity_title_base = "Correlation results - Phase 2"
         # cluster_title_base = "Correlation results - Phase 2"
@@ -541,7 +547,10 @@ def generate_heatmaps_for_file(excel_path: str, kind: str):
         # Relabel clusters: 1 -> "1a" / "1b"
         df_cluster_merged["Cluster"] = df_cluster_merged["Cluster"].astype(str) + suffix
 
-        cluster_title = f"{cluster_title_base} - Cluster Overview"
+        if scope == "All_Guidelines":
+            cluster_title = f"{cluster_title_base} - Guideline set A - Cluster Overview"
+        elif scope == "Only_Rules":
+            cluster_title = f"{cluster_title_base} - Guideline set B - Cluster Overview"
 
         plot_cluster_heatmap(
             df_corr=df_cluster_merged,
