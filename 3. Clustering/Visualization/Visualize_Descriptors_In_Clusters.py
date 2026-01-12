@@ -19,12 +19,11 @@ except ImportError:
 # -----------------------------------
 
 
-P1_TAGS_ALL_GUIDELINES_FILE = "../2. File Manipulation/Output/Phase 1/Extracted_Tags_All_Guidelines.csv"
-P1_TAGS_ONLY_RULES_FILE     = "../2. File Manipulation/Output/Phase 1/Extracted_Tags_Only_Rules.csv"
+P1_TAGS_ALL_GUIDELINES_FILE = "../2. Data structuring and Feature Descriptor Extraction/Output/Phase 1/Extracted_Tags_All_Guidelines.csv"
+P1_TAGS_ONLY_RULES_FILE     = "../2. Data structuring and Feature Descriptor Extraction/Output/Phase 1/Extracted_Tags_Only_Rules.csv"
 
-P2_TAGS_ALL_GUIDELINES_FILE = "../2. File Manipulation/Output/Phase 2/Extracted_Tags_All_Guidelines.csv"
-P2_TAGS_ONLY_RULES_FILE     = "../2. File Manipulation/Output/Phase 2/Extracted_Tags_Only_Rules.csv"
-
+P2_TAGS_ALL_GUIDELINES_FILE = "../2. Data structuring and Feature Descriptor Extraction/Output/Phase 2/Extracted_Tags_All_Guidelines.csv"
+P2_TAGS_ONLY_RULES_FILE     = "../2. Data structuring and Feature Descriptor Extraction/Output/Phase 2/Extracted_Tags_Only_Rules.csv"
 P1_CLUSTER_DIR = "Output/Clusters/Phase 1"
 P2_CLUSTER_DIR = "Output/Clusters/Phase 2"
 

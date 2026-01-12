@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 # CONFIGURATION
 # ----------------------------
 CLUSTER_DIR = "../Output/Clusters"
-DATA_DIR = "../../2. File Manipulation/Output"
+DATA_DIR = "../../2. Data structuring and Feature Descriptor Extraction/Output"
 P1 = "Phase 1"
 P2 = "Phase 2"
 
@@ -35,22 +35,18 @@ P2_DATA_FILES = {
 
 # Expected cluster filenames
 P1_CLUSTER_FILES = {
-    ("All_Guidelines", "All"):  os.path.join(P1_CLUSTER_DIR, "Clusters_P1_All_Guidelines_All.csv"),
     ("All_Guidelines", "Min2"): os.path.join(P1_CLUSTER_DIR, "Clusters_P1_All_Guidelines_Min2.csv"),
-    ("Only_Rules",     "All"):  os.path.join(P1_CLUSTER_DIR, "Clusters_P1_Only_Rules_All.csv"),
     ("Only_Rules",     "Min2"): os.path.join(P1_CLUSTER_DIR, "Clusters_P1_Only_Rules_Min2.csv"),
 }
 
 P2_CLUSTER_FILES = {
-    ("All_Guidelines", "All"):  os.path.join(P2_CLUSTER_DIR, "Clusters_P2_All_Guidelines_All.csv"),
     ("All_Guidelines", "Min2"): os.path.join(P2_CLUSTER_DIR, "Clusters_P2_All_Guidelines_Min2.csv"),
-    ("Only_Rules",     "All"):  os.path.join(P2_CLUSTER_DIR, "Clusters_P2_Only_Rules_All.csv"),
     ("Only_Rules",     "Min2"): os.path.join(P2_CLUSTER_DIR, "Clusters_P2_Only_Rules_Min2.csv"),
 }
 
 # Visualization settings
 BACKGROUND_COLOR = "white"
-COLOR_MAP = "viridis"
+COLOR_MAP = "plasma"
 MAX_WORDS = 300
 FIGSIZE_SINGLE = (10, 6)
 FIGSIZE_COMBINED = (18, 10)
@@ -121,9 +117,9 @@ def generate_cluster_wordclouds(cluster_file, freq_dict, word_type, scope, freq_
     for cluster_id, words in sorted(cluster_groups.items()):
         # Decide suffix based on scope
         if scope == "All_Guidelines":
-            suffix = "a"
+            suffix = "ab"
         elif scope == "Only_Rules":
-            suffix = "b"
+            suffix = "a"
         else:
             suffix = ""
 
@@ -155,9 +151,9 @@ def generate_cluster_wordclouds(cluster_file, freq_dict, word_type, scope, freq_
 
         cluster_path = os.path.join(
             out_subdir,
-            f"{word_type.capitalize()}_Cluster_{cluster_label}_Weighted.png",
+            f"{word_type.capitalize()}_Cluster_{cluster_label}_Weighted.pdf",
         )
-        plt.savefig(cluster_path, dpi=300)
+        plt.savefig(cluster_path, format="pdf")
         plt.close()
         print(f"✅ Saved {word_type} cluster {cluster_label} word cloud → {cluster_path}")
 
@@ -182,9 +178,9 @@ def generate_cluster_wordclouds(cluster_file, freq_dict, word_type, scope, freq_
     plt.tight_layout()
     combined_path = os.path.join(
         out_subdir,
-        f"All_{word_type.capitalize()}_Clusters_Weighted.png",
+        f"All_{word_type.capitalize()}_Clusters_Weighted.pdf",
     )
-    plt.savefig(combined_path, dpi=300)
+    plt.savefig(combined_path, format="pdf")
     plt.close()
     print(f"🎨 Combined {word_type} cluster word clouds saved to '{combined_path}'")
 
@@ -219,7 +215,7 @@ if __name__ == "__main__":
 
     # --- TAG CLUSTERS (4 variations) ---
     for scope_key in ["All_Guidelines", "Only_Rules"]:
-        for freq_label in ["All", "Min2"]:
+        for freq_label in ["Min2"]:
             cluster_path = P1_CLUSTER_FILES.get((scope_key, freq_label))
             if not cluster_path or not os.path.exists(cluster_path):
                 print(f"⚠️ Tag cluster file missing for {scope_key}, {freq_label}: {cluster_path}")
@@ -240,7 +236,7 @@ if __name__ == "__main__":
 
     # --- KEYWORD CLUSTERS (4 variations) ---
     for scope_key in ["All_Guidelines", "Only_Rules"]:
-        for freq_label in ["All", "Min2"]:
+        for freq_label in ["Min2"]:
             cluster_path = P2_CLUSTER_FILES.get((scope_key, freq_label))
             if not cluster_path or not os.path.exists(cluster_path):
                 print(f"⚠️ Keyword cluster file missing for {scope_key}, {freq_label}: {cluster_path}")

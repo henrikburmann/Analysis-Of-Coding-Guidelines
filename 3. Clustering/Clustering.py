@@ -5,19 +5,20 @@ import networkx as nx
 from community import community_louvain
 
 # ----------------------------
-# CONFIG
+# File for clustering. Cases for where tags are not filtered out from step 2 is also produced, however never used in the thesis
 # ----------------------------
 
+
 # P1 descriptor matrices (binary)
-P1_TAGS_ALL_GUIDELINES_FILE = "../2. File Manipulation/Output/Phase 1/Extracted_Tags_All_Guidelines.csv"
-P1_TAGS_ONLY_RULES_FILE     = "../2. File Manipulation/Output/Phase 1/Extracted_Tags_Only_Rules.csv"
+P1_TAGS_ALL_GUIDELINES_FILE = "../2. Data structuring and Feature Extraction/Output/Phase 1/Extracted_Tags_All_Guidelines.csv"
+P1_TAGS_ONLY_RULES_FILE     = "../2. Data structuring and Feature Extraction/Output/Phase 1/Extracted_Tags_Only_Rules.csv"
 
 P1_CLUSTER_DIR = "Output/Clusters/Phase 1"
 os.makedirs(P1_CLUSTER_DIR, exist_ok=True)
 
 # P2 descriptor matrices (binary)
-P2_TAGS_ALL_GUIDELINES_FILE = "../2. File Manipulation/Output/Phase 2/Extracted_Tags_All_Guidelines.csv"
-P2_TAGS_ONLY_RULES_FILE     = "../2. File Manipulation/Output/Phase 2/Extracted_Tags_Only_Rules.csv"
+P2_TAGS_ALL_GUIDELINES_FILE = "../2. Data structuring and Feature Extraction/Output/Phase 2/Extracted_Tags_All_Guidelines.csv"
+P2_TAGS_ONLY_RULES_FILE     = "../2. Data structuring and Feature Extraction/Output/Phase 2/Extracted_Tags_Only_Rules.csv"
 
 P2_CLUSTER_DIR = "Output/Clusters/Phase 2"
 os.makedirs(P2_CLUSTER_DIR, exist_ok=True)

@@ -11,12 +11,11 @@ from sklearn.metrics import normalized_mutual_info_score
 # =====================================
 
 # Descriptor (tag/keyword) binary matrices
-P1_ONLY_RULES_FILE      = "../../2. File Manipulation/Output/Phase 1/Extracted_Tags_Only_Rules.csv"
-P1_ALL_GUIDELINES_FILE  = "../../2. File Manipulation/Output/Phase 1/Extracted_Tags_All_Guidelines.csv"
+P1_ONLY_RULES_FILE      = "../../2. Data structuring and Feature Descriptor Extraction/Output/Phase 1/Extracted_Tags_Only_Rules.csv"
+P1_ALL_GUIDELINES_FILE  = "../../2. Data structuring and Feature Descriptor Extraction/Output/Phase 1/Extracted_Tags_All_Guidelines.csv"
 
-P2_ONLY_RULES_FILE     = "../../2. File Manipulation/Output/Phase 2/Extracted_Tags_Only_Rules.csv"
-P2_ALL_GUIDELINES_FILE = "../../2. File Manipulation/Output/Phase 2/Extracted_Tags_All_Guidelines.csv"
-
+P2_ONLY_RULES_FILE     = "../../2. Data structuring and Feature Descriptor Extraction/Output/Phase 2/Extracted_Tags_Only_Rules.csv"
+P2_ALL_GUIDELINES_FILE = "../../2. Data structuring and Feature Descriptor Extraction/Output/Phase 2/Extracted_Tags_All_Guidelines.csv"
 # Validation output
 VAL_BASE_DIR = "Output/Cluster_Validation"
 os.makedirs(VAL_BASE_DIR, exist_ok=True)

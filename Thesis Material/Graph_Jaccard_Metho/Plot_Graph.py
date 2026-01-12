@@ -6,7 +6,7 @@ import numpy as np
 # --------------------------------------------------
 # 1. Define the Jaccard similarity matrix (example)
 # --------------------------------------------------
-labels = ["D-1", "D-2", "D-3", "D-4", "D-X"]
+labels = ["D-1", "D-2", "D-3", "D-4", "D-5"]
 
 jaccard_matrix = np.array([
     [0.0,   0.25,  0.0,   0.0, 0.0625],
@@ -90,7 +90,7 @@ plt.axis("off")
 plt.tight_layout()
 
 # 🔽 SAVE FIGURE HERE
-plt.savefig("jaccard_similarity_graph.png", dpi=300)
+plt.savefig("jaccard_similarity_graph.pdf", format = "pdf")
 plt.close()
 
-print("Saved: jaccard_similarity_graph.png")
+print("Saved: jaccard_similarity_graph.pdf")
